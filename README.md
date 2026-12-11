@@ -1,133 +1,75 @@
-# Intelligence Lab
+# React + TypeScript + Vite
 
-> A continuous journey from mathematical foundations to artificial intelligence.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 1. Vision
+Currently, two official plugins are available:
 
-Intelligence Lab is a long-term platform for scientific learning, AI engineering, experimental research, and intelligent system development.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-The platform connects human learning, mathematical knowledge, software engineering, artificial intelligence, and continuous feedback within a unified digital environment.
+## React Compiler
 
-## 2. Mission
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- Document a long-term AI learning roadmap.
-- Organize scientific knowledge.
-- Connect mathematical concepts with practical implementations.
-- Document the development of Agent Core.
-- Provide an environment for agent creation and experimentation.
-- Support reproducible scientific research.
-- Explore human-AI collaborative learning.
-- Enable the development of future AI products.
+## Expanding the ESLint configuration
 
-## 3. Planned Platform Modules
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-### Dashboard
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-A central overview of learning progress, engineering milestones, experiments, and project development.
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-### AI Guru
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Mathematical concepts, scientific notes, algorithms, exercises, and learning resources.
+```
 
-### Roadmap
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-A structured and evolving learning and engineering roadmap.
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-### Agent Creator
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Documentation of Agent Core architecture, implementations, technical decisions, and development progress.
-
-### Agent Studio
-
-An environment for creating, configuring, executing, monitoring, and evaluating AI agents.
-
-### Knowledge Graph
-
-A connected representation of mathematical concepts, algorithms, scientific knowledge, and practical applications.
-
-### Research Lab
-
-Scientific hypotheses, experiments, benchmarks, reproducibility, and research findings.
-
-### Learning Journal
-
-A chronological record of learning activities, discoveries, mistakes, improvements, and engineering milestones.
-
-### AI Ventures
-
-A future environment for exploring commercial opportunities and developing independent AI products.
-
-## 4. Core Philosophy
-
-Intelligence Lab is based on a continuous feedback cycle:
-
-Learn → Build → Experiment → Evaluate → Improve
-
-The platform will investigate how human learning and artificial intelligence systems can mutually support their development through measurable feedback.
-
-## 5. Technology Stack
-
-### Frontend
-
-- React
-- TypeScript
-- HTML and JSX
-- CSS
-- Vite
-
-### Development Environment
-
-- Node.js
-- npm
-- Git
-- Visual Studio Code
-
-### Future Backend Integration
-
-- Python
-- FastAPI
-- Agent Core
-
-Additional infrastructure will be introduced only when justified by actual requirements.
-
-## 6. Architecture
-
-Intelligence Lab is designed as an independent web application.
-
-AI Guru provides scientific knowledge.
-
-Agent Core provides reusable intelligent system infrastructure.
-
-Intelligence Lab provides the user interface for knowledge exploration, research, agent interaction, and experimentation.
-
-Communication with the Agent Core runtime will be implemented through well-defined APIs.
-
-## 7. Development Principles
-
-- Incremental development
-- Modular architecture
-- Clear separation of responsibilities
-- Reusable components
-- Scientific documentation
-- Transparent evaluation
-- Human-controlled experimentation
-- Long-term maintainability
-
-## 8. Long-Term Objectives
-
-- Build an evolving AI knowledge platform.
-- Develop an integrated Agent Studio.
-- Support scientific experimentation.
-- Investigate feedback-driven intelligence.
-- Create practical AI applications.
-- Support future commercial AI ventures.
-
-## 9. Project Status
-
-Status: Foundation Phase
-
-Version: 0.0.1 — planned
-
-Started: December 2026
-
-Intelligence Lab is an evolving research and engineering project.
+```
