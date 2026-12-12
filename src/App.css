@@ -182,3 +182,17 @@
     border-right-color: var(--border);
   }
 }
+
+h1 {
+    color: #818cf8;
+    font-size: 48px;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.button-group {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 20px;
+}
