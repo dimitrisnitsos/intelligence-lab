@@ -1,0 +1,71 @@
+warning: in the working copy of 'src/App.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.tsx', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/src/App.css b/src/App.css[m
+[1mindex f90339d..0bf8ded 100644[m
+[1m--- a/src/App.css[m
+[1m+++ b/src/App.css[m
+[36m@@ -182,3 +182,17 @@[m
+     border-right-color: var(--border);[m
+   }[m
+ }[m
+[32m+[m
+[32m+[m[32mh1 {[m
+[32m+[m[32m    color: #818cf8;[m
+[32m+[m[32m    font-size: 48px;[m
+[32m+[m[32m    letter-spacing: 2px;[m
+[32m+[m[32m    font-weight: 500;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.button-group {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    gap: 18px;[m
+[32m+[m[32m    justify-content: center;[m
+[32m+[m[32m    margin-top: 20px;[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/src/App.tsx b/src/App.tsx[m
+[1mindex 9ca8e8d..9811b57 100644[m
+[1m--- a/src/App.tsx[m
+[1m+++ b/src/App.tsx[m
+[36m@@ -2,6 +2,7 @@[m [mimport { useState } from 'react'[m
+ import heroImg from './assets/hero.png'[m
+ import reactLogo from './assets/react.svg'[m
+ import viteLogo from './assets/vite.svg'[m
+[32m+[m[32mimport Header from './components/Header'[m
+ import './App.css'[m
+ [m
+ function App() {[m
+[36m@@ -15,12 +16,10 @@[m [mfunction App() {[m
+           <img src={reactLogo} className="framework" alt="React logo" />[m
+           <img src={viteLogo} className="vite" alt="Vite logo" />[m
+         </div>[m
+[31m-        <div>[m
+[31m-          <h1>Get started</h1>[m
+[31m-          <p>[m
+[31m-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>[m
+[31m-          </p>[m
+[31m-        </div>[m
+[32m+[m[32m        <Header />[m
+[32m+[m
+[32m+[m
+[32m+[m[32m        <div className="button-group">[m[41m        [m
+         <button[m
+           type="button"[m
+           className="counter"[m
+[36m@@ -28,6 +27,16 @@[m [mfunction App() {[m
+         >[m
+           Count is {count}[m
+         </button>[m
+[32m+[m
+[32m+[m[32m        <button[m
+[32m+[m[32m          type="button"[m
+[32m+[m[32m          className="counter"[m
+[32m+[m[32m          onClick={() => setCount(0)}[m
+[32m+[m[32m          >[m
+[32m+[m[32m        Reset[m
+[32m+[m[32m    </button>[m
+[32m+[m[32m    </div>[m
+[32m+[m
+       </section>[m
+ [m
+       <div className="ticks"></div>[m

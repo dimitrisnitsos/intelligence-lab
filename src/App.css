@@ -185,7 +185,7 @@
 
 h1 {
     color: #818cf8;
-    font-size: 48px;
+    font-size: clamp(28px, 6vw, 48px);
     letter-spacing: 2px;
     font-weight: 500;
 }
