@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "id": "publishing-test-001",
+      "title": "AI News publishing test",
+      "category": "Demo",
+      "source": "Demo — not a real news article",
+      "url": null,
+      "summary": "Δοκιμή αυτόματης εγγραφής JSON από το ChatGPT στο GitHub.",
+      "significance": "Επιβεβαίωση του μηχανισμού δημοσίευσης.",
+      "roadmap_relevance": [
+        "AI Engineering"
+      ]
+    }
+  ]
+}
