@@ -1,0 +1,25 @@
+{
+    "date": "2026-12-13",
+    "articles": [
+        {
+            "id": "article-001",
+            "title": "Introduction to AI Agents",
+            "category": "Agent Engineering",
+            "source": "Demo",
+            "url": null,
+            "summary": "Exploring the architecture of AI agents.",
+            "significance": "Understanding reusable agent systems.",
+            "roadmap_relevance": ["Agent Core", "AI Engineering"]
+        },
+        {
+            "id": "article-002",
+            "title": "Vector Representations in AI",
+            "category": "Mathematics",
+            "source": "Demo",
+            "url": null,
+            "summary": "Understanding vector representations in AI.",
+            "significance": "Connecting linear algebra with AI.",
+            "roadmap_relevance": ["Axler", "Linear Algebra"]
+        }
+    ]
+}

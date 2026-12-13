@@ -5,6 +5,9 @@ import viteLogo from './assets/vite.svg'
 import Header from './components/Header'
 import './App.css'
 
+import NewsCard from './components/NewsCard'
+import dailyNews from './data/news/2026-12-13.json'
+
 function App() {
   const [count, setCount] = useState(0)
 
@@ -34,8 +37,26 @@ function App() {
           onClick={() => setCount(0)}
           >
         Reset
-    </button>
-    </div>
+        </button>
+
+        </div>
+
+        <section className="news-section">
+
+    <h2>AI News Center</h2>
+
+    <p>{dailyNews.date}</p>
+
+    {dailyNews.articles.map(article => (
+        <NewsCard
+            key={article.id}
+            article={article}
+        />
+    ))}
+
+</section>
+
+      
 
       </section>
 
