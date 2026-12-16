@@ -6,10 +6,12 @@ import Header from './components/Header'
 import './App.css'
 
 import NewsCard from './components/NewsCard'
-import dailyNews from './data/news/2026-12-13.json'
+import { getNews } from './services/newsService'
 
 function App() {
   const [count, setCount] = useState(0)
+
+   const news = getNews()
 
   return (
     <>
@@ -41,18 +43,24 @@ function App() {
 
         </div>
 
-        <section className="news-section">
+<section className="news-section">
 
-    <h2>AI News Center</h2>
+  <h2>AI News Center</h2>
 
-    <p>{dailyNews.date}</p>
+  {news.map(day => (
+    <div key={day.date} className="news-day">
 
-    {dailyNews.articles.map(article => (
+      <h3>{day.date}</h3>
+
+      {day.articles.map(article => (
         <NewsCard
-            key={article.id}
-            article={article}
+          key={article.id}
+          article={article}
         />
-    ))}
+      ))}
+
+    </div>
+  ))}
 
 </section>
 
