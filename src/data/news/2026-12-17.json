@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-17",
+  "articles": [
+    {
+      "id": "2026-12-17-001",
+      "title": "Nemotron 3.5 Decision 8B: εξειδικευμένο μοντέλο για τις αποφάσεις των agents",
+      "category": "Agent Engineering",
+      "source": "NVIDIA Technical Blog (15/12/2026)",
+      "url": "https://developer.nvidia.com/blog/?p=126405",
+      "summary": "Η NVIDIA ανακοίνωσε ένα ανοικτό, προσαρμόσιμο μοντέλο 8 δισεκατομμυρίων παραμέτρων για επιλογές ανάμεσα σε προκαθορισμένες απαντήσεις, με εφαρμογές στη δρομολόγηση αιτημάτων, στην επιλογή εργαλείων και στην αξιολόγηση της συνάφειας ανακτημένων κειμένων.",
+      "significance": "Στο Agent Core μπορούμε να διαχωρίσουμε τις συχνές, περιορισμένες αποφάσεις από τη σύνθετη παραγωγή κειμένου και να αξιολογήσουμε ακρίβεια, καθυστέρηση και κόστος πριν από την ενσωμάτωση.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "LLM Abstraction",
+        "Orchestration",
+        "RAG"
+      ]
+    },
+    {
+      "id": "2026-12-17-002",
+      "title": "Hugging Face Tokenizers 1.0: σημαντική επιτάχυνση της κωδικοποίησης κειμένου",
+      "category": "LLM Engineering",
+      "source": "Hugging Face Blog (16/12/2026)",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "summary": "Η νέα έκδοση της βιβλιοθήκης Tokenizers αναφέρει επιτάχυνση έως 50 φορές έναντι της σειράς 0.23 σε δοκιμές των δημιουργών της. Στον έλεγχο συμβατότητας, το 99,99% των κωδικοποιήσεων έδωσε τα ίδια token IDs με την έκδοση 0.23.3.",
+      "significance": "Το tokenization είναι το πρώτο στάδιο μετατροπής του κειμένου σε αριθμητικές αναπαραστάσεις. Ένα μικρό benchmark σε Python μπορεί να συγκρίνει την ταχύτητα και τη συμβατότητα πριν από αναβάθμιση.",
+      "roadmap_relevance": [
+        "Python",
+        "LLMs",
+        "Tokenization",
+        "Information Retrieval"
+      ]
+    },
+    {
+      "id": "2026-12-17-003",
+      "title": "Diffusers.js: παραγωγικά μοντέλα απευθείας στον browser",
+      "category": "AI Tools",
+      "source": "Hugging Face Blog (15/12/2026)",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "summary": "Η Hugging Face ανακοίνωσε βιβλιοθήκη JavaScript που εκτελεί diffusion models τοπικά μέσω WebGPU για παραγωγή και επεξεργασία εικόνων, σύντομα βίντεο και μουσική, χωρίς απομακρυσμένο server ή API key για την εκτέλεση.",
+      "significance": "Δείχνει πώς μπορεί να συνδυαστεί ένα frontend JavaScript με τοπική εκτέλεση AI. Είναι χρήσιμο μελλοντικό πείραμα για το Intelligence Lab, με την επιφύλαξη των απαιτήσεων GPU και browser.",
+      "roadmap_relevance": [
+        "JavaScript",
+        "Intelligence Lab",
+        "Deep Learning",
+        "Local Inference"
+      ]
+    },
+    {
+      "id": "2026-12-17-004",
+      "title": "Anthropic και Arm επεκτείνουν το Model Hardware Standard",
+      "category": "Agent Engineering",
+      "source": "Anthropic (16/12/2026)",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "summary": "Η Anthropic, η Arm και το HHMI Janelia Research Campus επεκτείνουν το MHS, μια προδιαγραφή που βρίσκεται σε ερευνητική προεπισκόπηση, ώστε εξουσιοδοτημένοι agents να συνδέονται με περισσότερους τύπους φυσικού εξοπλισμού, από αισθητήρες έως ρομπότ.",
+      "significance": "Η κοινή διεπαφή και τα όρια ανά συσκευή προσφέρουν παράδειγμα σχεδιασμού του tool layer ενός agent. Για εφαρμογές σε πραγματικό εξοπλισμό απαιτούνται ανεξάρτητοι έλεγχοι ασφαλείας και δικαιωμάτων.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "Tools",
+        "Safety",
+        "Embodied AI"
+      ]
+    },
+    {
+      "id": "2026-12-17-005",
+      "title": "llama.cpp 1.2.0: βελτιώσεις στην τοπική εκτέλεση και τη διαχείριση μοντέλων",
+      "category": "AI Infrastructure",
+      "source": "ggml-org GitHub Releases (16/12/2026)",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "summary": "Η έκδοση 1.2.0 προσθέτει υποστήριξη νέων μοντέλων, επεκτείνει την cache για αρχιτεκτονικές Mixture of Experts και εισάγει λειτουργία υπηρεσίας στο llama-server για διαχείριση μοντέλων.",
+      "significance": "Μπορούμε μελλοντικά να δοκιμάσουμε έναν τοπικό LLM provider στο Agent Core και να συγκρίνουμε χρήση μνήμης, χρόνο απόκρισης και ποιότητα με λύσεις cloud.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "LLM Abstraction",
+        "Local Inference",
+        "Performance"
+      ]
+    }
+  ]
+}
