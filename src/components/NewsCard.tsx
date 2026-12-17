@@ -20,7 +20,20 @@ function NewsCard({ article }: NewsCardProps) {
 
             <p>{article.significance}</p>
 
-            <small>Source: {article.source}</small>
+            <small>
+                Source:{" "}
+                {article.url ? (
+                    <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {article.source}
+                    </a>
+                ) : (
+                    article.source
+                )}
+            </small>
 
         </article>
     )
