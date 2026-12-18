@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+import ThemeSwitcher from './components/ThemeSwitcher'
+import type { Theme } from './components/ThemeSwitcher'
 
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
@@ -13,6 +16,27 @@ function App() {
 
     const [activePage, setActivePage] = useState<Page>('overview')
 
+    const [theme, setTheme] = useState<Theme>(() => {
+
+        const savedTheme = localStorage.getItem('theme')
+
+        if (
+            savedTheme === 'dark' ||
+            savedTheme === 'gray' ||
+            savedTheme === 'light'
+        ) {
+            return savedTheme
+        }
+
+        return 'dark'
+    })
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme
+
+        localStorage.setItem('theme', theme)
+    }, [theme])
+
     return (
         <div className="app-layout">
 
@@ -22,6 +46,11 @@ function App() {
             />
 
             <main className="main-content">
+
+                <ThemeSwitcher
+                    theme={theme}
+                    onThemeChange={setTheme}
+                />
 
                 <Header />
 
