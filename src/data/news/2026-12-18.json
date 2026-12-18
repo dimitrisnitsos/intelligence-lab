@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-18",
+  "articles": [
+    {
+      "id": "2026-12-18-001",
+      "title": "SmolSwarm: μικρά μοντέλα μαθαίνουν να συνεργάζονται σε ομάδες agents",
+      "category": "AI Research",
+      "source": "Hugging Face Blog (17/12/2026)",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "summary": "Οι ερευνητές της Hugging Face εκπαίδευσαν το Qwen3.5-9B πάνω σε επιτυχημένες συνεργασίες του ίδιου του μοντέλου μέσω self-distillation. Σε δύο μαθηματικά benchmarks, τέσσερις εκπαιδευμένοι agents πέτυχαν συγκρίσιμη ακρίβεια με δεκαέξι agents του αρχικού μοντέλου, χρησιμοποιώντας αισθητά λιγότερα tokens. Διατίθενται βάρη μοντέλου, δεδομένα εκπαίδευσης και κώδικας αξιολόγησης.",
+      "significance": "Για το Agent Core, αξίζει να συγκρίνουμε έναν agent με ομάδες agents σε ίδιες μαθηματικές ασκήσεις, ελέγχοντας ορθότητα, συνολικό αριθμό tokens και χρόνο εκτέλεσης. Τα δημοσιευμένα αποτελέσματα αφορούν συγκεκριμένα benchmarks και δεν αποδεικνύουν γενική υπεροχή.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "Multi-Agent Systems",
+        "Evaluation",
+        "Mathematical Reasoning"
+      ]
+    },
+    {
+      "id": "2026-12-18-002",
+      "title": "EmbeddingGemma for Biomedicine: κοινός διανυσματικός χώρος για εικόνες και κείμενο",
+      "category": "Information Retrieval",
+      "source": "Google DeepMind / Google Blog (17/12/2026)",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "summary": "Η Google παρουσίασε ένα εξειδικευμένο μοντέλο embeddings που αντιστοιχίζει ιατρικές εικόνες, κείμενα και δεδομένα έκφρασης γονιδίων μεμονωμένων κυττάρων σε κοινό χώρο 768 διαστάσεων. Υποστηρίζει τοπική εκτέλεση και μικρότερες αναπαραστάσεις 512 ή 256 διαστάσεων μέσω Matryoshka Representation Learning.",
+      "significance": "Συνδέει άμεσα τη διάσταση διανυσματικών χώρων του Axler με το information retrieval. Ένα πείραμα σε NumPy θα μπορούσε να μετρήσει πώς η μείωση του μήκους των embeddings επηρεάζει την κατάταξη αποτελεσμάτων και τη μνήμη του index. Πρόκειται για εργαλείο έρευνας και ανάπτυξης, όχι για αυτόνομο διαγνωστικό σύστημα.",
+      "roadmap_relevance": [
+        "Axler",
+        "Linear Algebra",
+        "NumPy",
+        "Embeddings",
+        "RAG"
+      ]
+    },
+    {
+      "id": "2026-12-18-003",
+      "title": "NVIDIA Auto-Ontology: κοινές επιχειρησιακές έννοιες για agents που χρησιμοποιούν SQL",
+      "category": "Agent Engineering",
+      "source": "NVIDIA Technical Blog (17/12/2026)",
+      "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+      "summary": "Η NVIDIA περιέγραψε το Auto-Ontology, ένα σύνολο ανοικτών εργαλείων που παράγει προσχέδια οντολογιών από μεταδεδομένα βάσεων για έλεγχο από ειδικούς. Οι agents μπορούν να ανακτούν κοινές επιχειρησιακές έννοιες, αντιστοιχίσεις με πίνακες και κανόνες υπολογισμού μέσω MCP ή REST. Περιλαμβάνονται εργαλεία αξιολόγησης και ανταλλαγής ορισμών.",
+      "significance": "Στο Agent Core, ένας SQL agent πρέπει να κατανοεί τι σημαίνει ένας επιχειρησιακός δείκτης και όχι απλώς να συντάσσει έγκυρα queries. Μπορούμε να συγκρίνουμε απαντήσεις που βασίζονται μόνο στο schema με απαντήσεις που αξιοποιούν ελεγμένους ορισμούς.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "MCP",
+        "Knowledge Representation",
+        "SQL",
+        "Evaluation"
+      ]
+    },
+    {
+      "id": "2026-12-18-004",
+      "title": "Agent Plugins 1.1: επαναχρησιμοποιήσιμα hooks για διαφορετικούς AI agents",
+      "category": "Agent Engineering",
+      "source": "Vercel Changelog (16/12/2026)",
+      "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "summary": "Η έκδοση 1.1 της προδιαγραφής Agent Plugins προσθέτει hooks στο κοινό πακέτο που περιέχει skills και ρυθμίσεις MCP servers. Τα hooks επιτρέπουν την εκτέλεση ελέγχων σε καθορισμένα σημεία της λειτουργίας ενός agent, ενώ τα portable tool profiles βοηθούν στην ομοιόμορφη περιγραφή ενεργειών διαφορετικών clients.",
+      "significance": "Αποτελεί χρήσιμο αρχιτεκτονικό παράδειγμα για το Agent Core: ανεξάρτητοι handlers πριν και μετά από κλήσεις εργαλείων μπορούν να εφαρμόζουν validation, logging και ελέγχους δικαιωμάτων. Η εφαρμογή των ελέγχων εξαρτάται από την υποστήριξη του εκάστοτε client.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "Orchestration",
+        "Tools",
+        "MCP",
+        "Testing"
+      ]
+    },
+    {
+      "id": "2026-12-18-005",
+      "title": "Perplexity Guardian 1 Decider: αξιολόγηση κινδύνων σε logs και συνεδρίες agents",
+      "category": "Agent Safety",
+      "source": "Perplexity API Platform Forum (16/12/2026)",
+      "url": "https://community.perplexity.ai/t/today-were-releasing-guardian-1-decider-a-decision-model-for-security-detection/7072",
+      "summary": "Η Perplexity ανακοίνωσε ένα μοντέλο αποφάσεων για τον έλεγχο καταγραφών και συνεδριών agents με ένα forward pass. Στο δικό της benchmark SecDetect αναφέρει AUPRC 0,923, μέτρηση που αφορά την απόδοση εντοπισμού θετικών περιπτώσεων σε διαφορετικά κατώφλια απόφασης.",
+      "significance": "Για το Agent Core είναι χρήσιμο να σχεδιάσουμε συνδυασμό προκαθορισμένων κανόνων και αξιολόγησης μέσω μοντέλου, με μετρήσεις precision και recall πάνω σε καταγεγραμμένες συνεδρίες. Ο έλεγχος από μοντέλο δεν αντικαθιστά τους υποχρεωτικούς μηχανισμούς δικαιωμάτων και ασφαλείας.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "Safety",
+        "Logging",
+        "Classification",
+        "Evaluation"
+      ]
+    }
+  ]
+}
