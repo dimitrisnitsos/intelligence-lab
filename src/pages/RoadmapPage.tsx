@@ -1,7 +1,8 @@
 /**
  * Displays the daily learning and development roadmap.
  * Retrieves the latest schedule, renders individual tasks,
- * manages task statuses and calculates daily progress.
+ * manages task statuses, calculates daily progress
+ * and persists progress using browser localStorage.
  */
 
 import { useState } from 'react'
@@ -10,30 +11,68 @@ import TaskCard from '../components/TaskCard'
 import { getSchedules } from '../services/roadmapService'
 import type { TaskStatus } from '../types/DailyProgress'
 
+import {
+    getProgress,
+    saveProgress
+} from '../services/progressService'
+
 function RoadmapPage() {
-
-    // Task status state
-
-    const [taskStatuses, setTaskStatuses] =
-        useState<Partial<Record<string, TaskStatus>>>({})
-
-    // Update task status
-
-    function handleStatusChange(
-        taskId: string,
-        status: TaskStatus
-    ) {
-        setTaskStatuses(previous => ({
-            ...previous,
-            [taskId]: status
-        }))
-    }
 
     // Retrieve daily schedule
 
     const schedules = getSchedules()
 
     const schedule = schedules[0]
+
+    // Initialize task statuses from localStorage
+
+    const [taskStatuses, setTaskStatuses] =
+        useState<Partial<Record<string, TaskStatus>>>(
+            () => {
+                try {
+                    return schedule
+                        ? getProgress(schedule.date)
+                        : {}
+                } catch (error) {
+                    console.error('Failed to load progress:', error)
+                    return {}
+                }
+            }
+        )
+
+    // Storage error state
+
+    const [storageError, setStorageError] = useState('')
+
+    // Update and save task status
+
+    function handleStatusChange(
+        taskId: string,
+        status: TaskStatus
+    ) {
+
+        if (!schedule) return
+
+        const updatedStatuses = {
+            ...taskStatuses,
+            [taskId]: status
+        }
+
+        // Update React state
+
+        setTaskStatuses(updatedStatuses)
+
+        // Save progress to localStorage
+
+        try {
+            saveProgress(schedule.date, updatedStatuses)
+            setStorageError('')
+        } catch {
+            setStorageError('Progress could not be saved.')
+        }
+    }
+
+    // Handle missing schedule
 
     if (!schedule) {
         return (
@@ -67,6 +106,12 @@ function RoadmapPage() {
         <section className="roadmap-page">
 
             <h2>Daily Roadmap</h2>
+
+            {/* Storage Error Message */}
+
+            {storageError && (
+                <p role="alert">{storageError}</p>
+            )}
 
             {/* Schedule Header */}
 
