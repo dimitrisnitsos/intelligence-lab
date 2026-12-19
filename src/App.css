@@ -643,3 +643,81 @@ h1 {
         font-size: 12px;
     }
 }
+
+/* Daily Feedback */
+
+.submit-feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--code-bg);
+    text-align: left;
+}
+
+.submit-feedback h3 {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 20px;
+}
+
+.submit-feedback p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.submit-feedback label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.submit-feedback input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text-h);
+    font-size: 15px;
+}
+
+.submit-feedback input:focus {
+    outline: 2px solid var(--accent);
+}
+
+.submit-feedback-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.submit-feedback-button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.submit-feedback-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.feedback-success {
+    color: #22c55e;
+}
+
+.feedback-error {
+    color: #ef4444;
+}

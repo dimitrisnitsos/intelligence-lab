@@ -11,6 +11,8 @@ import TaskCard from '../components/TaskCard'
 import { getSchedules } from '../services/roadmapService'
 import type { TaskStatus } from '../types/DailyProgress'
 
+import SubmitFeedback from '../components/SubmitFeedback'
+
 import {
     getProgress,
     saveProgress
@@ -167,6 +169,14 @@ function RoadmapPage() {
                 ))}
 
             </div>
+
+            <SubmitFeedback
+                date={schedule.date}
+                tasks={schedule.tasks.map(task => ({
+                    taskId: task.id,
+                    status: taskStatuses[task.id] ?? 'pending'
+                }))}
+            />
 
         </section>
     )
