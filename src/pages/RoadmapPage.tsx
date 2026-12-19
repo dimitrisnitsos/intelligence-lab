@@ -100,8 +100,14 @@ function RoadmapPage() {
 
     const totalTasks = schedule.tasks.length
 
+    const partialTasks = schedule.tasks.filter(
+        task => taskStatuses[task.id] === 'partial'
+    ).length
+
     const progressPercentage = totalTasks > 0
-        ? Math.round((completedTasks / totalTasks) * 100)
+        ? Math.round(
+            ((completedTasks + partialTasks * 0.5) / totalTasks) * 100
+        )
         : 0
 
     return (
@@ -147,6 +153,8 @@ function RoadmapPage() {
 
                 <p>
                     {completedTasks} of {totalTasks} tasks completed
+                    {' · '}
+                    {partialTasks} partially completed
                 </p>
 
             </div>
