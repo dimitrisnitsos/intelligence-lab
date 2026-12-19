@@ -5,13 +5,18 @@
  */
 
 import type { DailyTask } from '../types/DailySchedule'
-import { Clock, GitBranch  } from 'lucide-react'
+import { Clock, GitBranch } from 'lucide-react'
+
+import TaskFeedback from './TaskFeedback'
+import type { TaskStatus } from '../types/DailyProgress'
 
 interface TaskCardProps {
     task: DailyTask
+    status: TaskStatus
+    onStatusChange: (status: TaskStatus) => void
 }
 
-function TaskCard({ task }: TaskCardProps) {
+function TaskCard({ task, status, onStatusChange }: TaskCardProps) {
     return (
         <article className="task-card">
 
@@ -39,6 +44,11 @@ function TaskCard({ task }: TaskCardProps) {
                 <GitBranch size={16} />
                 <span>{task.repository}</span>
             </div>
+
+            <TaskFeedback
+                status={status}
+                onStatusChange={onStatusChange}
+            />
 
         </article>
     )
