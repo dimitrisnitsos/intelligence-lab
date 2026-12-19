@@ -405,3 +405,155 @@ h1 {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
+
+/* Daily Roadmap - Task List */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Task Card */
+
+.task-card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: left;
+    transition: border-color 0.2s ease;
+}
+
+.task-card:hover {
+    border-color: var(--accent-border);
+}
+
+/* Task Header */
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Task Category */
+
+.task-category {
+    background: var(--accent-bg);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Task Duration */
+
+.task-duration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+/* Task Title */
+
+.task-card h3 {
+    color: var(--text-h);
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.task-card p {
+    line-height: 1.7;
+}
+
+/* Deliverable */
+
+.task-deliverable {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.task-deliverable strong {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* Repository */
+
+.task-repository {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 16px;
+    font-size: 14px;
+}
+
+.task-repository svg {
+    color: var(--accent);
+}
+
+
+/* Roadmap Page */
+
+.roadmap-page {
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.roadmap-page h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.roadmap-header {
+    margin-bottom: 24px;
+}
+
+.roadmap-header h3 {
+    color: var(--text-h);
+    margin-bottom: 8px;
+}
+
+.roadmap-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.roadmap-summary span {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+    .task-card {
+        padding: 16px;
+    }
+
+    .task-card h3 {
+        font-size: 19px;
+    }
+
+    .roadmap-summary {
+        grid-template-columns: 1fr;
+    }
+}

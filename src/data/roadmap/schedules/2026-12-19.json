@@ -1,0 +1,33 @@
+{
+    "date": "2026-12-19",
+    "objective": "Understanding vector spaces and linear combinations",
+    "tasks": [
+        {
+            "id": "2026-12-19-001",
+            "title": "Axler - Chapter 2",
+            "category": "Mathematics",
+            "description": "Μελέτη των γραμμικών συνδυασμών και του span.",
+            "duration": 60,
+            "repository": "ai-guru",
+            "deliverable": "Επίλυση δύο ασκήσεων και δημιουργία ενός προσωπικού παραδείγματος."
+        },
+        {
+            "id": "2026-12-19-002",
+            "title": "Linear Combination with NumPy",
+            "category": "Programming",
+            "description": "Υλοποίηση γραμμικών συνδυασμών με Python και NumPy.",
+            "duration": 45,
+            "repository": "ai-guru",
+            "deliverable": "Python function και τρία tests."
+        },
+        {
+            "id": "2026-12-19-003",
+            "title": "Agent Architecture",
+            "category": "Agent Engineering",
+            "description": "Κατανόηση των βασικών λειτουργιών ενός AI agent.",
+            "duration": 30,
+            "repository": "agent-core",
+            "deliverable": "Καταγραφή των βασικών αρμοδιοτήτων ενός agent."
+        }
+    ]
+}

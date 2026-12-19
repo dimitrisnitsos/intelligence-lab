@@ -14,7 +14,7 @@ import {
 
 
 
-export type Page = 'overview' | 'news'
+export type Page = 'overview' | 'news' | 'roadmap' | 'ai-guru' | 'agent-core' | 'research' | 'progress'
 
 interface SidebarProps {
     activePage: Page
@@ -50,7 +50,13 @@ function Sidebar({ activePage, onPageChange }: SidebarProps) {
                     <span>Overview</span>
                 </button>
 
-                <button aria-label="Roadmap" title="Roadmap">
+                <button
+                    type="button"
+                    title="Roadmap"
+                    aria-label="Roadmap"
+                    className={activePage === 'roadmap' ? 'active' : ''}
+                    onClick={() => onPageChange('roadmap')}
+                >
                     <Milestone />
                     <span>Roadmap</span>
                 </button>
@@ -75,6 +81,10 @@ function Sidebar({ activePage, onPageChange }: SidebarProps) {
                     <Newspaper />
                     <span>AI News</span>
                 </button>
+
+
+
+
 
                 <button aria-label="Research" title="Research">
                     <FlaskConical />

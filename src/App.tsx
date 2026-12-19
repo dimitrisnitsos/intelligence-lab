@@ -9,6 +9,7 @@ import type { Page } from './components/Sidebar'
 
 import OverviewPage from './pages/OverviewPage'
 import NewsPage from './pages/NewsPage'
+import RoadmapPage from './pages/RoadmapPage'
 
 import './App.css'
 
@@ -55,6 +56,8 @@ function App() {
                 <Header />
 
                 {activePage === 'overview' && <OverviewPage />}
+
+                {activePage === 'roadmap' && <RoadmapPage />}
 
                 {activePage === 'news' && <NewsPage />}
 
