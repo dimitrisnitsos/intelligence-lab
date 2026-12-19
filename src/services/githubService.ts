@@ -9,6 +9,21 @@ const OWNER = 'dimitrisnitsos'
 const REPOSITORY = 'intelligence-lab'
 const BRANCH = 'main'
 
+
+export function canPublishProgress(): boolean {
+
+    const isLocal =
+        import.meta.env.DEV &&
+        window.location.hostname === 'localhost'
+
+    const isProduction =
+        window.location.origin ===
+        'https://intelligence-lab-flax.vercel.app'
+
+    return isLocal || isProduction
+}
+
+
 export async function publishProgress(
     date: string,
     tasks: {
@@ -18,13 +33,10 @@ export async function publishProgress(
     token: string
 ): Promise<void> {
 
-    // Allow this temporary implementation only locally
+    // Allow this temporary implementation locally and vercel
 
-    if (
-        !import.meta.env.DEV ||
-        window.location.hostname !== 'localhost'
-    ) {
-        throw new Error('Local development only.')
+    if (!canPublishProgress()) {
+        throw new Error('Unauthorized application origin.')
     }
 
     // Validate date format

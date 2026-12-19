@@ -6,7 +6,10 @@
 import { useState } from 'react'
 import { Send } from 'lucide-react'
 
-import { publishProgress } from '../services/githubService'
+import {
+    publishProgress,
+    canPublishProgress
+} from '../services/githubService'
 import type { TaskStatus } from '../types/DailyProgress'
 
 interface SubmitFeedbackProps {
@@ -58,12 +61,9 @@ function SubmitFeedback({
         }
     }
 
-    // Temporary feature available only on localhost
+    // Temporary feature available  on localhost and vercel deployment
 
-    if (
-        !import.meta.env.DEV ||
-        window.location.hostname !== 'localhost'
-    ) {
+    if (!canPublishProgress()) {
         return null
     }
 
