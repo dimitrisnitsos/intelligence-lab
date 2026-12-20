@@ -721,3 +721,49 @@ h1 {
 .feedback-error {
     color: #ef4444;
 }
+
+/* Open Workspace Button */
+
+.workspace-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 12px 20px;
+
+    background: var(--accent-bg);
+    color: var(--accent);
+
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.workspace-button:hover {
+    background: var(--accent);
+    color: var(--bg);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--accent-bg);
+}
+
+.workspace-button:active {
+    transform: translateY(0);
+}
+
+.workspace-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}

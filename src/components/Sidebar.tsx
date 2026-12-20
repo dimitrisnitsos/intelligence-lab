@@ -61,7 +61,13 @@ function Sidebar({ activePage, onPageChange }: SidebarProps) {
                     <span>Roadmap</span>
                 </button>
 
-                <button aria-label="AI Guru" title="AI Guru">
+                <button
+                    type="button"
+                    title="AI Guru"
+                    aria-label="AI Guru"
+                    className={activePage === 'ai-guru' ? 'active' : ''}
+                    onClick={() => onPageChange('ai-guru')}
+                >
                     <BookOpen />
                     <span>AI Guru</span>
                 </button>

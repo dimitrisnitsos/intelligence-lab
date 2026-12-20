@@ -5,18 +5,21 @@
  */
 
 import type { DailyTask } from '../types/DailySchedule'
-import { Clock, GitBranch } from 'lucide-react'
+
 
 import TaskFeedback from './TaskFeedback'
 import type { TaskStatus } from '../types/DailyProgress'
+
+import { Clock, GitBranch, BookOpen, ArrowRight } from 'lucide-react'
 
 interface TaskCardProps {
     task: DailyTask
     status: TaskStatus
     onStatusChange: (status: TaskStatus) => void
+    onOpenWorkspace: (task: DailyTask) => void
 }
 
-function TaskCard({ task, status, onStatusChange }: TaskCardProps) {
+function TaskCard({ task, status, onStatusChange, onOpenWorkspace }: TaskCardProps) {
     return (
         <article className="task-card">
 
@@ -44,6 +47,18 @@ function TaskCard({ task, status, onStatusChange }: TaskCardProps) {
                 <GitBranch size={16} />
                 <span>{task.repository}</span>
             </div>
+
+            {task.repository === 'ai-guru' && (
+                <button
+                    type="button"
+                    className="workspace-button"
+                    onClick={() => onOpenWorkspace(task)}
+                >
+                    <BookOpen size={18} />
+                    Open Workspace
+                    <ArrowRight size={16} />
+                </button>
+            )}
 
             <TaskFeedback
                 status={status}

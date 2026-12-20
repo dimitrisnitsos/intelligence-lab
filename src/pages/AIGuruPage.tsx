@@ -4,7 +4,13 @@
  * and research experiments.
  */
 
-function AIGuruPage() {
+import type { DailyTask } from '../types/DailySchedule'
+
+interface AIGuruPageProps {
+    task: DailyTask | null
+}
+
+function AIGuruPage({ task }: AIGuruPageProps) {
     return (
         <section className="ai-guru-page">
 
@@ -12,19 +18,36 @@ function AIGuruPage() {
 
             <p>Personal Knowledge Workspace</p>
 
-            <div className="knowledge-dashboard">
+            {task ? (
+                <div className="knowledge-workspace">
 
-                <h3>Knowledge Areas</h3>
+                    <h3>{task.title}</h3>
 
-                <div className="knowledge-area">
-                    <h4>Linear Algebra</h4>
+                    <p>{task.category}</p>
+
+                    <p>{task.description}</p>
+
+                    <div className="task-deliverable">
+                        <strong>Deliverable</strong>
+                        <p>{task.deliverable}</p>
+                    </div>
+
                 </div>
+            ) : (
+                <div className="knowledge-dashboard">
 
-                <div className="knowledge-area">
-                    <h4>Python & NumPy</h4>
+                    <h3>Knowledge Areas</h3>
+
+                    <div className="knowledge-area">
+                        <h4>Linear Algebra</h4>
+                    </div>
+
+                    <div className="knowledge-area">
+                        <h4>Python & NumPy</h4>
+                    </div>
+
                 </div>
-
-            </div>
+            )}
 
         </section>
     )

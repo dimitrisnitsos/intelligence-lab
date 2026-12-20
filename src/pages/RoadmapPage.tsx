@@ -12,13 +12,22 @@ import { getSchedules } from '../services/roadmapService'
 import type { TaskStatus } from '../types/DailyProgress'
 
 import SubmitFeedback from '../components/SubmitFeedback'
+import type { DailyTask } from '../types/DailySchedule'
+
 
 import {
     getProgress,
     saveProgress
 } from '../services/progressService'
 
-function RoadmapPage() {
+
+interface RoadmapPageProps {
+    onOpenWorkspace: (task: DailyTask) => void
+}
+
+function RoadmapPage({
+    onOpenWorkspace
+}: RoadmapPageProps) {
 
     // Retrieve daily schedule
 
@@ -167,12 +176,11 @@ function RoadmapPage() {
                     <TaskCard
                         key={task.id}
                         task={task}
-                        status={
-                            taskStatuses[task.id] ?? 'pending'
-                        }
+                        status={taskStatuses[task.id] ?? 'pending'}
                         onStatusChange={status =>
                             handleStatusChange(task.id, status)
                         }
+                        onOpenWorkspace={onOpenWorkspace}
                     />
                 ))}
 

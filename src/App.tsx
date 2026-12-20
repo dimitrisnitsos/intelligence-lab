@@ -10,12 +10,34 @@ import type { Page } from './components/Sidebar'
 import OverviewPage from './pages/OverviewPage'
 import NewsPage from './pages/NewsPage'
 import RoadmapPage from './pages/RoadmapPage'
+import AIGuruPage from './pages/AIGuruPage'
+
+import type { DailyTask } from './types/DailySchedule'
 
 import './App.css'
 
 function App() {
 
-    const [activePage, setActivePage] = useState<Page>('overview')
+    // Active page state
+
+    const [activePage, setActivePage] =
+        useState<Page>('overview')
+
+    // Selected workspace task
+
+    const [selectedTask, setSelectedTask] =
+        useState<DailyTask | null>(null)
+
+    // Open the workspace of a specific task
+
+    function handleOpenWorkspace(task: DailyTask) {
+
+        setSelectedTask(task)
+
+        setActivePage('ai-guru')
+    }
+
+    // Theme state
 
     const [theme, setTheme] = useState<Theme>(() => {
 
@@ -32,10 +54,14 @@ function App() {
         return 'dark'
     })
 
+    // Apply and persist theme
+
     useEffect(() => {
+
         document.documentElement.dataset.theme = theme
 
         localStorage.setItem('theme', theme)
+
     }, [theme])
 
     return (
@@ -55,11 +81,33 @@ function App() {
 
                 <Header />
 
-                {activePage === 'overview' && <OverviewPage />}
+                {/* Overview Page */}
 
-                {activePage === 'roadmap' && <RoadmapPage />}
+                {activePage === 'overview' && (
+                    <OverviewPage />
+                )}
 
-                {activePage === 'news' && <NewsPage />}
+                {/* Roadmap Page */}
+
+                {activePage === 'roadmap' && (
+                    <RoadmapPage
+                        onOpenWorkspace={handleOpenWorkspace}
+                    />
+                )}
+
+                {/* AI News Page */}
+
+                {activePage === 'news' && (
+                    <NewsPage />
+                )}
+
+                {/* AI Guru Page */}
+
+                {activePage === 'ai-guru' && (
+                    <AIGuruPage
+                        task={selectedTask}
+                    />
+                )}
 
             </main>
 
