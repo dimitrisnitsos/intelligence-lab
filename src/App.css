@@ -767,3 +767,237 @@ h1 {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+/* AI Guru Workspace */
+
+.knowledge-workspace {
+    max-width: 1000px;
+    margin: 32px auto;
+    text-align: left;
+}
+
+/* Knowledge Editor */
+
+.knowledge-editor {
+    margin-top: 32px;
+    padding: 24px;
+
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.knowledge-editor h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--text-h);
+}
+
+.editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.editor-field:last-child {
+    margin-bottom: 0;
+}
+
+.editor-field label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.editor-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: var(--bg);
+    color: var(--text-h);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.7;
+
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+.editor-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* AI Guru Page */
+
+.ai-guru-page {
+    max-width: 1000px;
+    margin: 32px auto;
+    text-align: left;
+}
+
+/* Page Header */
+
+.guru-page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.guru-page-header > svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.guru-page-header h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.guru-page-header p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* Workspace Task Card */
+
+.workspace-task-card {
+    padding: 28px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.workspace-task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.workspace-task-title {
+    margin: 24px 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-h);
+}
+
+/* Study Objective */
+
+.workspace-objective {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.workspace-objective h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text-h);
+}
+
+.workspace-objective p {
+    line-height: 1.8;
+}
+
+/* Deliverable */
+
+.workspace-deliverable {
+    margin-top: 24px;
+    padding: 20px;
+
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+}
+
+.workspace-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.workspace-deliverable p {
+    line-height: 1.8;
+}
+
+/* Repository */
+
+.workspace-repository {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.workspace-repository svg {
+    color: var(--accent);
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .workspace-task-card {
+        padding: 16px;
+    }
+
+    .workspace-task-title {
+        font-size: 20px;
+    }
+
+    .guru-page-header h2 {
+        font-size: 22px;
+    }
+
+    .workspace-deliverable {
+        padding: 14px;
+    }
+}
+
+.knowledge-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.knowledge-editor-header h3 {
+    margin: 0;
+}
+
+.save-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.save-status.error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
