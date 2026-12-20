@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-20",
+  "articles": [
+    {
+      "id": "2026-12-20-001",
+      "title": "Agent Arena: 10.000 πραγματικές συνεδρίες για την αξιολόγηση agents",
+      "category": "AI Research",
+      "source": "Arena Research (18/12/2026)",
+      "url": "https://arena.ai/blog/agent-arena-paper",
+      "summary": "Η Arena δημοσίευσε δύο σύνολα δεδομένων από την έρευνά της: 10.000 συνεδρίες πραγματικών εργασιών με 32 μοντέλα από 16 εργαστήρια και 300 επιλεγμένες συνεδρίες με τεκμηριωμένες αστοχίες ευθυγράμμισης. Περιέχουν αλληλεπιδράσεις, κλήσεις εργαλείων και αποτελέσματα. Αναβαθμίστηκε επίσης το πακέτο Python arena-rank για αναπαραγωγή της κατάταξης.",
+      "significance": "Προτεραιότητα για το Agent Core: να μετράμε την ορθότητα των ενεργειών, την ολοκλήρωση εργασιών και την τήρηση των εξουσιοδοτήσεων πάνω σε πραγματικά traces. Το επιλεγμένο σύνολο των 300 αστοχιών δεν αποτελεί εκτίμηση της συχνότητάς τους στο σύνολο των συνεδριών.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "Evaluation",
+        "Python",
+        "Logging",
+        "Agent Safety"
+      ]
+    },
+    {
+      "id": "2026-12-20-002",
+      "title": "Gemini Helium: αποδοτικότερο LLM για workflows και παράλληλους subagents",
+      "category": "LLM Engineering",
+      "source": "Google DeepMind / Google Blog (18/12/2026)",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "summary": "Η Google παρουσίασε το Gemini Helium για εργασίες μεγάλου όγκου, προγραμματισμό και ροές πολλαπλών βημάτων. Σύμφωνα με τις μετρήσεις της, στην προεπιλεγμένη ρύθμιση reasoning επιτυγχάνει αντίστοιχη βαθμολογία νοημοσύνης με το Gemini Hydrogen χρησιμοποιώντας πάνω από 40% λιγότερα output tokens. Διατίθεται μέσω Gemini API και Google AI Studio.",
+      "significance": "Στο Agent Core αξίζει να σχεδιάσουμε κοινή διεπαφή LLM providers και να συγκρίνουμε την ποιότητα, το κόστος και τον χρόνο εκτέλεσης για τα ίδια tasks του Learning Roadmap Agent. Οι μετρήσεις της Google χρειάζονται επιβεβαίωση στα δικά μας workloads.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "LLM Abstraction",
+        "Orchestration",
+        "Evaluation"
+      ]
+    },
+    {
+      "id": "2026-12-20-003",
+      "title": "Nemotron-Labs Cascade-3: ανοικτό μοντέλο MoE για agentic coding",
+      "category": "Agent Engineering",
+      "source": "NVIDIA Research (18/12/2026)",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "summary": "Η NVIDIA παρουσίασε το Cascade-3, μοντέλο Mixture of Experts με 30 δισεκατομμύρια συνολικές και περίπου 3 δισεκατομμύρια ενεργές παραμέτρους. Η εκπαίδευση αξιοποίησε reinforcement learning και distillation σε εργασίες ανάπτυξης λογισμικού και χρήσης εργαλείων. Τα βάρη διατίθενται, ενώ η πλήρης τεχνική αναφορά αναμένεται.",
+      "significance": "Η αρχιτεκτονική MoE συνδέει έμμεσα τη γραμμική άλγεβρα με την επιλεκτική ενεργοποίηση υποδικτύων. Στο Agent Core μπορούμε αργότερα να συγκρίνουμε μοντέλα coding με κοινές ασκήσεις Python, tests και μετρήσεις πόρων, χωρίς να εξισώνουμε τις ενεργές παραμέτρους με τις συνολικές απαιτήσεις μνήμης.",
+      "roadmap_relevance": [
+        "Axler",
+        "Linear Algebra",
+        "Agent Core",
+        "Python",
+        "Model Architecture"
+      ]
+    },
+    {
+      "id": "2026-12-20-004",
+      "title": "GPT-Live-1.2: agents με ταυτόχρονη επεξεργασία φωνής και ζωντανού βίντεο",
+      "category": "AI Engineering",
+      "source": "OpenAI (18/12/2026)",
+      "url": "https://openai.com/el-GR/index/introducing-gpt-live-1-2/",
+      "summary": "Η OpenAI ανακοίνωσε μοντέλο πραγματικού χρόνου που επεξεργάζεται ήχο και ζωντανή εικόνα ενώ παράγει φωνητική απάντηση. Η δυνατότητα διατίθεται και στο API, επιτρέποντας εφαρμογές που αξιοποιούν οπτικό περιβάλλον κατά τη διάρκεια της συνομιλίας.",
+      "significance": "Μια μελλοντική έκδοση του Learning Roadmap Agent θα μπορούσε να υποστηρίξει προφορική εξάσκηση ή καθοδήγηση σε ασκήσεις με κοινή χρήση οθόνης, κατόπιν ρητής επιλογής του χρήστη. Προς το παρόν δεν απαιτείται αλλαγή του υπάρχοντος GUI ή του μηχανισμού JSON.",
+      "roadmap_relevance": [
+        "Intelligence Lab",
+        "Agent Core",
+        "Multimodal AI",
+        "Human-Agent Interaction"
+      ]
+    },
+    {
+      "id": "2026-12-20-005",
+      "title": "Anthropic: νέοι περιορισμοί στην έρευνα pretraining μέσω Claude",
+      "category": "Agent Safety",
+      "source": "Anthropic (18/12/2026)",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "summary": "Η Anthropic ανακοίνωσε ότι από το επόμενο μοντέλο Opus θα περιορίσει τη χρήση του Claude για έρευνα pretraining LLMs. Αναφέρει επίσης αλλαγές στην εκπαίδευση των δημόσιων μοντέλων της για να επιβραδύνει την πρόοδό τους στη συγκεκριμένη κατηγορία εργασιών. Η γενική ανάπτυξη λογισμικού και η έρευνα ML εκτός LLM pretraining δεν αποτελούν στόχο του μέτρου.",
+      "significance": "Για το Agent Core χρειάζεται να διαχωρίζουμε τις δυνατότητες ενός μοντέλου από τις πολιτικές του παρόχου. Ο κοινός LLM adapter πρέπει να αναγνωρίζει απορρίψεις και να τις αναφέρει καθαρά, χωρίς προσπάθεια παράκαμψης περιορισμών.",
+      "roadmap_relevance": [
+        "Agent Core",
+        "LLM Abstraction",
+        "Agent Safety",
+        "AI Research"
+      ]
+    }
+  ]
+}
