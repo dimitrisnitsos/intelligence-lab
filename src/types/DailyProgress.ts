@@ -1,8 +1,10 @@
 /**
  * Defines the data model for daily learning progress.
- * Records task completion, actual study time,
+ * Records task completion, study notes, actual study time,
  * understanding level and daily feedback.
  */
+
+import type { KnowledgeEntry } from './KnowledgeEntry'
 
 export type TaskStatus =
     | 'pending'
@@ -11,9 +13,13 @@ export type TaskStatus =
 
 export type UnderstandingLevel = 1 | 2 | 3 | 4 | 5
 
-export interface TaskProgress {
+export interface TaskFeedbackRecord {
     taskId: string
     status: TaskStatus
+    studyNotes?: KnowledgeEntry | null
+}
+
+export interface TaskProgress extends TaskFeedbackRecord {
     actualDuration: number
     understanding: UnderstandingLevel | null
     notes: string

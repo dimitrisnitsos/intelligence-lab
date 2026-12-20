@@ -1001,3 +1001,20 @@ h1 {
     background: rgba(239, 68, 68, 0.12);
     color: #ef4444;
 }
+
+.feedback-preview {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.feedback-json {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
