@@ -1018,3 +1018,96 @@ h1 {
     overflow-wrap: anywhere;
     text-align: left;
 }
+
+/* AI Guru - Knowledge Publication */
+
+.knowledge-publish {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+}
+
+.knowledge-publish label {
+    grid-column: 1 / -1;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.knowledge-publish input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    box-sizing: border-box;
+
+    padding: 12px 16px;
+
+    background: var(--bg);
+    color: var(--text-h);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease;
+}
+
+.knowledge-publish input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.knowledge-publish .submit-feedback-button {
+    min-height: 46px;
+
+    padding: 12px 20px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.knowledge-publish .submit-feedback-button:not(:disabled) {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: transparent;
+}
+
+.knowledge-publish .submit-feedback-button:disabled {
+    opacity: 0.55;
+}
+
+.knowledge-publish .submit-feedback-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.knowledge-publish .feedback-success,
+.knowledge-publish .feedback-error {
+    grid-column: 1 / -1;
+
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 720px) {
+
+    .knowledge-publish {
+        grid-template-columns: 1fr;
+    }
+
+    .knowledge-publish .submit-feedback-button {
+        width: 100%;
+    }
+}

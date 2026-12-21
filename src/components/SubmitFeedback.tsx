@@ -8,8 +8,11 @@ import { Send } from 'lucide-react'
 
 import {
     publishProgress,
+    publishStudyNotes,
     canPublishProgress
 } from '../services/githubService'
+
+import { getKnowledgeEntry } from '../services/knowledgeService'
 import type { TaskStatus } from '../types/DailyProgress'
 
 interface SubmitFeedbackProps {
@@ -41,17 +44,73 @@ function SubmitFeedback({
 
         try {
 
-            await publishProgress(date, tasks, token.trim())
+            // Retrieve current study notes
+
+            const feedback = tasks.map(task => ({
+                taskId: task.taskId,
+                status: task.status,
+                studyNotes: getKnowledgeEntry(task.taskId)
+            }))
+
+            const publishedTasks: {
+                taskId: string
+                status: TaskStatus
+                knowledgeRef: string | null
+            }[] = []
+
+            // Publish personal study notes to AI Guru
+
+            for (const task of feedback) {
+
+                let knowledgeRef: string | null = null
+
+                if (
+                    task.studyNotes &&
+                    (
+                        task.studyNotes.understanding.trim() ||
+                        task.studyNotes.examples.trim() ||
+                        task.studyNotes.questions.trim()
+                    )
+                ) {
+
+                    setMessage(
+                        `Publishing study notes: ${task.taskId}`
+                    )
+
+                    knowledgeRef = await publishStudyNotes(
+                        date,
+                        task.studyNotes,
+                        token.trim()
+                    )
+                }
+
+                publishedTasks.push({
+                    taskId: task.taskId,
+                    status: task.status,
+                    knowledgeRef
+                })
+            }
+
+            // Publish daily progress to Intelligence Lab
+
+            setMessage('Publishing daily progress...')
+
+            await publishProgress(
+                date,
+                publishedTasks,
+                token.trim()
+            )
 
             setSuccess(true)
-            setMessage('Progress published successfully!')
+
+            setMessage('Feedback published successfully!')
 
         } catch (error) {
 
             setMessage(
                 error instanceof Error
                     ? error.message
-                    : 'Failed to publish progress.'
+                    : 'Failed to publish feedback.'
             )
 
         } finally {
@@ -73,7 +132,8 @@ function SubmitFeedback({
             <h3>Daily Feedback</h3>
 
             <p>
-                Publish task statuses to the public GitHub repository.
+                Publish daily progress and personal study notes
+                to their corresponding GitHub repositories.
             </p>
 
             <label htmlFor="github-token">

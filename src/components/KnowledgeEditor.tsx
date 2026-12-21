@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react'
+import { CloudUpload } from 'lucide-react'
 
 import type { KnowledgeEntry } from '../types/KnowledgeEntry'
 
@@ -11,6 +12,11 @@ import {
     getKnowledgeEntry,
     saveKnowledgeEntry
 } from '../services/knowledgeService'
+
+import {
+    publishStudyNotes,
+    canPublishProgress
+} from '../services/githubService'
 
 interface KnowledgeEditorProps {
     taskId: string
@@ -52,14 +58,36 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
 
     const { entry, error, loadFailed } = state
 
-    // Update and automatically save notes
+    // Publication state
+
+    const [token, setToken] = useState('')
+    const [publishing, setPublishing] = useState(false)
+    const [publishedAt, setPublishedAt] = useState('')
+    const [message, setMessage] = useState('')
+    const [success, setSuccess] = useState(false)
+
+    const hasNotes = Boolean(
+        entry.understanding.trim() ||
+        entry.examples.trim() ||
+        entry.questions.trim()
+    )
+
+    const isPublished =
+        publishedAt !== '' &&
+        publishedAt === entry.updatedAt
+
+    // Update and automatically save notes locally
 
     function handleChange(
         field: EditableField,
         value: string
     ) {
 
-        if (loadFailed) return
+        if (loadFailed || publishing) return
+
+        setMessage('')
+        setSuccess(false)
+        setPublishedAt('')
 
         const updatedEntry = {
             ...entry,
@@ -67,6 +95,7 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
         }
 
         try {
+
             const savedEntry = saveKnowledgeEntry(updatedEntry)
 
             setState({
@@ -74,12 +103,68 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
                 error: '',
                 loadFailed: false
             })
+
         } catch {
+
             setState({
                 entry: updatedEntry,
                 error: 'Unable to save notes locally.',
                 loadFailed: false
             })
+        }
+    }
+
+    // Publish notes to the private AI Guru repository
+
+    async function handlePublish() {
+
+        if (
+            !canPublishProgress() ||
+            !token.trim() ||
+            publishing ||
+            !hasNotes ||
+            !entry.updatedAt ||
+            loadFailed ||
+            error
+        ) return
+
+        const confirmed = window.confirm(
+            'Save these notes to AI Guru? Existing notes for this task may be updated.'
+        )
+
+        if (!confirmed) return
+
+        setPublishing(true)
+        setMessage('')
+        setSuccess(false)
+
+        try {
+
+            const date = taskId.slice(0, 10)
+
+            await publishStudyNotes(
+                date,
+                entry,
+                token.trim(),
+                true
+            )
+
+            setPublishedAt(entry.updatedAt)
+            setSuccess(true)
+            setMessage('Study notes published to AI Guru.')
+
+        } catch (error) {
+
+            setMessage(
+                error instanceof Error
+                    ? error.message
+                    : 'Failed to publish study notes.'
+            )
+
+        } finally {
+
+            setPublishing(false)
+            setToken('')
         }
     }
 
@@ -96,9 +181,13 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
                 >
                     {error
                         ? error
-                        : entry.updatedAt
-                            ? 'Saved locally'
-                            : 'Ready to write'}
+                        : publishing
+                            ? 'Publishing...'
+                            : isPublished
+                                ? 'Published to AI Guru'
+                                : entry.updatedAt
+                                    ? 'Saved locally'
+                                    : 'Ready to write'}
                 </span>
 
             </div>
@@ -120,7 +209,7 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
                     }
                     placeholder="Τι κατανόησα από τη μελέτη μου;"
                     rows={6}
-                    disabled={loadFailed}
+                    disabled={loadFailed || publishing}
                 />
 
             </div>
@@ -142,7 +231,7 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
                     }
                     placeholder="Τα δικά μου παραδείγματα..."
                     rows={6}
-                    disabled={loadFailed}
+                    disabled={loadFailed || publishing}
                 />
 
             </div>
@@ -164,10 +253,70 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
                     }
                     placeholder="Οι απορίες και οι δυσκολίες μου..."
                     rows={4}
-                    disabled={loadFailed}
+                    disabled={loadFailed || publishing}
                 />
 
             </div>
+
+            {/* Publish to AI Guru */}
+
+            {canPublishProgress() && (
+
+                <div className="knowledge-publish">
+
+                    <label htmlFor="ai-guru-token">
+                        GitHub Access Token
+                    </label>
+
+                    <input
+                        id="ai-guru-token"
+                        type="password"
+                        placeholder="Enter GitHub token"
+                        value={token}
+                        autoComplete="off"
+                        spellCheck={false}
+                        disabled={publishing}
+                        onChange={event =>
+                            setToken(event.target.value)
+                        }
+                    />
+
+                    <button
+                        type="button"
+                        className="submit-feedback-button"
+                        onClick={handlePublish}
+                        disabled={
+                            publishing ||
+                            !token.trim() ||
+                            !hasNotes ||
+                            !entry.updatedAt ||
+                            loadFailed ||
+                            Boolean(error)
+                        }
+                    >
+                        <CloudUpload size={18} />
+
+                        {publishing
+                            ? 'Publishing...'
+                            : 'Save to AI Guru'}
+                    </button>
+
+                    {message && (
+                        <p
+                            role="status"
+                            className={
+                                success
+                                    ? 'feedback-success'
+                                    : 'feedback-error'
+                            }
+                        >
+                            {message}
+                        </p>
+                    )}
+
+                </div>
+
+            )}
 
         </section>
     )
