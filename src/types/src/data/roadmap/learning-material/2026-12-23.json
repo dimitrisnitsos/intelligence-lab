@@ -1,0 +1,58 @@
+{
+    "date": "2026-12-23",
+    "tasks": [
+        {
+            "taskId": "2026-12-23-001",
+            "studyGuide": {
+                "objective": "Κατανόηση του βαθμωτού και του span ενός διανύσματος.",
+                "references": [
+                    {
+                        "title": "Linear Algebra Done Right - Sheldon Axler",
+                        "section": "Chapter 2 - Linear Combinations and Span"
+                    }
+                ],
+                "concepts": [
+                    "Scalar Multiplication",
+                    "Span",
+                    "Feature Representation"
+                ]
+            },
+            "theory": "Ο πολλαπλασιασμός ενός διανύσματος με βαθμωτό εφαρμόζει τον ίδιο αριθμό σε όλες τις συντεταγμένες του. Το σύνολο όλων των πολλαπλασίων ενός μη μηδενικού διανύσματος σχηματίζει μία ευθεία που περνά από την αρχή των αξόνων.",
+            "examples": "Έστω ένα υποθετικό ακίνητο με επιφάνεια 50 τ.μ. και τιμή 100.000 ευρώ. Το διάνυσμα u = (50, 100) αναπαριστά τα δύο χαρακτηριστικά, με την τιμή σε χιλιάδες ευρώ. Το 2u = (100, 200) διατηρεί την τιμή ανά τετραγωνικό στα 2.000 ευρώ.",
+            "exercises": "Εξέτασε εάν τα διανύσματα (75, 150) και (75, 180) ανήκουν στο span του u = (50, 100).",
+            "solutions": "Το (75, 150) ανήκει στο span επειδή ισούται με 1.5u. Το (75, 180) δεν ανήκει, επειδή δεν υπάρχει κοινός βαθμωτός που να ικανοποιεί και τις δύο συντεταγμένες."
+        },
+        {
+            "taskId": "2026-12-23-002",
+            "studyGuide": {
+                "objective": "Υλοποίηση του πολλαπλασιασμού διανύσματος με βαθμωτό στη NumPy.",
+                "references": [],
+                "concepts": [
+                    "NumPy Arrays",
+                    "Scalar Multiplication",
+                    "Unit Testing"
+                ]
+            },
+            "theory": "Η NumPy επιτρέπει τον πολλαπλασιασμό όλων των στοιχείων ενός array με έναν βαθμωτό.",
+            "examples": "Το array [50, 100] με factor 1.5 δίνει [75, 150].",
+            "exercises": "Υλοποίησε τη συνάρτηση scale_property(features, factor).\n\nΥπόδειξη: χρησιμοποίησε np.asarray.\n\n```python\nimport numpy as np\n\nnp.testing.assert_allclose(scale_property([50, 100], 1.5), [75, 150])\nnp.testing.assert_allclose(scale_property([50, 100], 0.5), [25, 50])\nnp.testing.assert_allclose(scale_property([50, 100], 0), [0, 0])\n```",
+            "solutions": "```python\nimport numpy as np\n\ndef scale_property(features, factor):\n    return factor * np.asarray(features, dtype=float)\n```\n\nΟ ίδιος βαθμωτός πολλαπλασιάζει κάθε στοιχείο του array."
+        },
+        {
+            "taskId": "2026-12-23-003",
+            "studyGuide": {
+                "objective": "Σχεδιασμός κανόνων απόφασης του Learning Planner.",
+                "references": [],
+                "concepts": [
+                    "Feedback",
+                    "Decision Rules",
+                    "Agent Planning"
+                ]
+            },
+            "theory": "Ο Learning Planner αξιολογεί το διαθέσιμο feedback και τα στοιχεία κατανόησης πριν επιλέξει την επόμενη εργασία.",
+            "examples": "Εάν ένα task δηλωθεί completed αλλά δεν υπάρχει ουσιαστικό παράδειγμα κατανόησης, ο Planner χρειάζεται επιπλέον αυτοέλεγχο.",
+            "exercises": "Σχεδίασε έναν πίνακα αποφάσεων για τρεις περιπτώσεις: απουσία feedback, ανεπαρκή στοιχεία κατανόησης και επιβεβαιωμένη κατανόηση.",
+            "solutions": "Απουσία feedback: request_self_check.\nΑνεπαρκή στοιχεία: repeat_with_simpler_example.\nΕπιβεβαιωμένη κατανόηση: advance_one_level.\nΠριν από την αξιολόγηση ελέγχουμε την ημερομηνία του schedule και το taskId."
+        }
+    ]
+}
