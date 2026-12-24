@@ -1,0 +1,61 @@
+{
+    "date": "2026-12-24",
+    "tasks": [
+        {
+            "taskId": "2026-12-24-001",
+            "studyGuide": {
+                "objective": "Να κατανοήσεις πότε ένα διάνυσμα ανήκει στο span ενός άλλου και γιατί ο ίδιος βαθμωτός εφαρμόζεται σε όλες τις συντεταγμένες.",
+                "references": [
+                    {
+                        "title": "Linear Algebra Done Right — Sheldon Axler",
+                        "section": "Κεφάλαιο 2 — ενότητα για γραμμικούς συνδυασμούς και span"
+                    }
+                ],
+                "concepts": [
+                    "Scalar Multiplication",
+                    "Span",
+                    "Linear Independence",
+                    "Feature Representation"
+                ]
+            },
+            "theory": "Για u ≠ 0, span(u) είναι το σύνολο όλων των αu με πραγματικό α. Γεωμετρικά σχηματίζει ευθεία που περνά από την αρχή των αξόνων. Για μη μηδενικό εμβαδό και θετικό βαθμωτό, η κλιμάκωση επιφάνειας και τιμής διατηρεί την τιμή ανά τετραγωνικό.",
+            "examples": "Υποθετικό ακίνητο u = (60, 144), με 60 τ.μ. και τιμή 144.000 €. Η τιμή ανά τετραγωνικό είναι 2.400 €.\n\nΓια 90 τ.μ. ο βαθμωτός είναι 90/60 = 1,5. Άρα 1,5u = (90, 216). Η νέα υποθετική τιμή είναι 216.000 €.",
+            "exercises": "1. Ανήκει το (45, 108) στο span(u);\n2. Ανήκει το (45, 120) στο span(u);\n3. Αν λύσεις και τα δύο χωρίς βοήθεια, εξήγησε γιατί το (45, 120) δίνει δεύτερη ανεξάρτητη διεύθυνση μαζί με το u.\n\nΥπόδειξη: βρες πρώτα τον βαθμωτό από το εμβαδό.",
+            "solutions": "1. α = 45/60 = 0,75. Άρα 0,75 × 144 = 108. Το πρώτο διάνυσμα ανήκει στο span(u).\n2. Ο ίδιος βαθμωτός δίνει 108 αντί για 120. Επομένως το δεύτερο δεν ανήκει.\n3. Τα u και (45, 120) είναι γραμμικά ανεξάρτητα, επειδή κανένα δεν είναι πολλαπλάσιο του άλλου.\n\nΑν χρειάστηκες τη λύση, επανάλαβε με (30, 72) και (30, 80)."
+        },
+        {
+            "taskId": "2026-12-24-002",
+            "studyGuide": {
+                "objective": "Να εφαρμόσεις πρόσθεση διανυσμάτων και πολλαπλασιασμό με βαθμωτό στη NumPy.",
+                "references": [],
+                "concepts": [
+                    "NumPy Arrays",
+                    "Vector Addition",
+                    "Scalar Multiplication",
+                    "Unit Testing"
+                ]
+            },
+            "theory": "Η πρόσθεση συνδυάζει τις αντίστοιχες συντεταγμένες. Ο πολλαπλασιασμός με βαθμωτό εφαρμόζει τον ίδιο αριθμό σε κάθε συντεταγμένη.",
+            "examples": "Δύο ανεξάρτητα σύνολα αγγελιών έχουν [40, 4] και [20, 2] ως [προβολές, μηνύματα]. Το άθροισμα είναι [60, 6]. Με υποθετικό συντελεστή 2, γίνεται [120, 12].",
+            "exercises": "Υλοποίησε τη `combine_counts(first, second, factor)`. Δέχεται δύο λίστες δύο αριθμών και έναν βαθμωτό. Επιστρέφει δύο arrays (άθροισμα, κλιμακωμένο άθροισμα).\n\n**Υπόδειξη** — χρησιμοποίησε `np.asarray`.\n\n```python\nimport numpy as np\n\nnp.testing.assert_allclose(combine_counts([40, 4], [20, 2], 2), [[60, 6], [120, 12]])\nnp.testing.assert_allclose(combine_counts([40, 4], [20, 4], 0.5), [[60, 8], [30, 4]])\nnp.testing.assert_allclose(combine_counts([40, 4], [0, 0], 0), [[40, 4], [0, 0]])\n```",
+            "solutions": "```python\nimport numpy as np\n\ndef combine_counts(first, second, factor):\n    first_counts = np.asarray(first, dtype=float)\n    second_counts = np.asarray(second, dtype=float)\n    total = first_counts + second_counts\n    return total, factor * total\n```\n\nΣτο τρίτο test η πρόσθεση του μηδενικού διανύσματος αφήνει το άθροισμα αμετάβλητο. Ο βαθμωτός 0 μηδενίζει τη δεύτερη έξοδο. Αν μπορείς να προβλέψεις και τις δύο εξόδους χωρίς κώδικα και περνούν τα tests, προχώρησε σε διαφορετικούς συντελεστές ανά διάνυσμα."
+        },
+        {
+            "taskId": "2026-12-24-003",
+            "studyGuide": {
+                "objective": "Να ελέγχει ο Learning Planner την ταυτότητα του feedback πριν επιλέξει την επόμενη εργασία.",
+                "references": [],
+                "concepts": [
+                    "Input Validation",
+                    "Task Identity",
+                    "Feedback",
+                    "Decision Rules"
+                ]
+            },
+            "theory": "Κάθε ανατεθειμένη εργασία αναγνωρίζεται από την ημερομηνία του schedule και το taskId. Μόνο όταν τα δύο πεδία του feedback ταιριάζουν, αξιολογούμε τα στοιχεία κατανόησης. Σε περίπτωση απουσίας ή ασυμφωνίας ζητάμε αυτοέλεγχο.",
+            "examples": "Ένα υποθετικό task έχει ημερομηνία 2026-01-15 και ID 2026-01-15-001. Feedback με το ίδιο ID αλλά ημερομηνία 2026-01-14 πρέπει να οδηγεί σε αίτημα αυτοελέγχου, ακόμη και αν τα στοιχεία φαίνονται επαρκή.",
+            "exercises": "Γράψε ψευδοκώδικα για τη `choose_next(schedule_date, task_id, feedback_date, feedback_task_id, evidence)`.\n\nΔοκίμασε τέσσερις περιπτώσεις:\n\n1. Ίδιο ID, λάθος ημερομηνία, επαρκή στοιχεία.\n2. Ίδια ημερομηνία και ID, ανάγκη εξάσκησης.\n3. Ίδια ημερομηνία και ID, επαρκής εξήγηση και παράδειγμα.\n4. Απουσία feedback.",
+            "solutions": "```python\ndef choose_next(schedule_date, task_id, feedback_date, feedback_task_id, evidence):\n    if feedback_date != schedule_date or feedback_task_id != task_id:\n        return 'request_self_check'\n    if evidence == 'χρειάζεται εξάσκηση':\n        return 'repeat_with_simpler_example'\n    if evidence == 'επαρκές':\n        return 'advance_one_level'\n    return 'request_self_check'\n```\n\n| Περίπτωση | Απόφαση |\n|---|---|\n| Λάθος ημερομηνία | request_self_check |\n| Ανάγκη εξάσκησης | repeat_with_simpler_example |\n| Επαρκή και έγκυρα στοιχεία | advance_one_level |\n| Απουσία feedback (None στα πεδία) | request_self_check |\n\nΕλέγχουμε πρώτα την ταυτότητα και μετά την κατανόηση."
+        }
+    ]
+}

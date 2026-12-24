@@ -1,14 +1,33 @@
+/**
+ * Displays the selected task workspace,
+ * its educational material and personal study notes.
+ */
+
 import type { DailyTask } from '../types/DailySchedule'
 
 import { BookOpen, Clock, Target, GitBranch } from 'lucide-react'
 
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+
 import KnowledgeEditor from '../components/KnowledgeEditor'
+import LearningMaterialPanel from '../components/LearningMaterialPanel'
+
+import {
+    getTaskLearningMaterial
+} from '../services/learningMaterialService'
 
 interface AIGuruPageProps {
     task: DailyTask | null
 }
 
 function AIGuruPage({ task }: AIGuruPageProps) {
+
+    // Retrieve educational material for the selected task
+
+    const material = task
+        ? getTaskLearningMaterial(task.id)
+        : undefined
 
     return (
         <section className="ai-guru-page">
@@ -30,9 +49,9 @@ function AIGuruPage({ task }: AIGuruPageProps) {
 
                 <div className="knowledge-workspace">
 
-                    <article className="workspace-task-card">
+                    {/* Task Overview */}
 
-                        {/* Task Metadata */}
+                    <article className="workspace-task-card">
 
                         <div className="workspace-task-header">
 
@@ -47,21 +66,25 @@ function AIGuruPage({ task }: AIGuruPageProps) {
 
                         </div>
 
-                        {/* Task Title */}
-
                         <h3 className="workspace-task-title">
                             {task.title}
                         </h3>
 
-                        {/* Study Objective */}
+                        {/* Fallback for tasks without learning material */}
 
-                        <div className="workspace-objective">
+                        {!material && (
 
-                            <h4>Study Objective</h4>
+                            <div className="workspace-objective">
 
-                            <p>{task.description}</p>
+                                <h4>Study Objective</h4>
 
-                        </div>
+                                <Markdown remarkPlugins={[remarkGfm]}>
+                                    {task.description}
+                                </Markdown>
+
+                            </div>
+
+                        )}
 
                         {/* Deliverable */}
 
@@ -72,7 +95,9 @@ function AIGuruPage({ task }: AIGuruPageProps) {
                                 Deliverable
                             </div>
 
-                            <p>{task.deliverable}</p>
+                            <Markdown remarkPlugins={[remarkGfm]}>
+                                {task.deliverable}
+                            </Markdown>
 
                         </div>
 
@@ -86,6 +111,26 @@ function AIGuruPage({ task }: AIGuruPageProps) {
                         </div>
 
                     </article>
+
+                    {/* Learning Material */}
+
+                    {material ? (
+
+                        <LearningMaterialPanel
+                            key={`material-${task.id}`}
+                            material={material}
+                        />
+
+                    ) : (
+
+                        <p className="learning-material-unavailable">
+                            Detailed learning material is not
+                            available for this task yet.
+                        </p>
+
+                    )}
+
+                    {/* Personal Study Notes */}
 
                     <KnowledgeEditor
                         key={task.id}
