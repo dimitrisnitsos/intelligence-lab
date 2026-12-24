@@ -106,6 +106,7 @@ function App() {
                 {activePage === 'ai-guru' && (
                     <AIGuruPage
                         task={selectedTask}
+                        onBackToRoadmap={() => setActivePage('roadmap')}
                     />
                 )}
 

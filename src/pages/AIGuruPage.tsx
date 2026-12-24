@@ -5,7 +5,7 @@
 
 import type { DailyTask } from '../types/DailySchedule'
 
-import { BookOpen, Clock, GitBranch } from 'lucide-react'
+import { BookOpen, Clock, GitBranch, ArrowLeft } from 'lucide-react'
 
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -19,9 +19,10 @@ import {
 
 interface AIGuruPageProps {
     task: DailyTask | null
+    onBackToRoadmap: () => void
 }
 
-function AIGuruPage({ task }: AIGuruPageProps) {
+function AIGuruPage({ task, onBackToRoadmap }: AIGuruPageProps) {
 
     // Retrieve educational material for the selected task
 
@@ -42,6 +43,17 @@ function AIGuruPage({ task }: AIGuruPageProps) {
                     <h2>AI Guru</h2>
                     <p>Personal Knowledge Workspace</p>
                 </div>
+
+                {task && (
+                    <button
+                        type="button"
+                        className="back-roadmap-button"
+                        onClick={onBackToRoadmap}
+                    >
+                        <ArrowLeft size={17} />
+                        <span>Back to Roadmap</span>
+                    </button>
+                )}
 
             </div>
 
