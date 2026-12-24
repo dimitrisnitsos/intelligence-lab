@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "tasks": [
+    {
+      "taskId": "2026-12-24-001",
+      "status": "pending",
+      "knowledgeRef": null
+    },
+    {
+      "taskId": "2026-12-24-002",
+      "status": "pending",
+      "knowledgeRef": "study-notes/2026-12-24/2026-12-24-002.json"
+    },
+    {
+      "taskId": "2026-12-24-003",
+      "status": "pending",
+      "knowledgeRef": null
+    }
+  ]
+}
