@@ -1,10 +1,15 @@
 /**
  * Provides a personal knowledge editor
  * with automatic local persistence per task.
+ * Connects the required deliverable with the user's
+ * solutions, understanding and open questions.
  */
 
 import { useState } from 'react'
-import { CloudUpload } from 'lucide-react'
+import { CloudUpload, Target } from 'lucide-react'
+
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 import type { KnowledgeEntry } from '../types/KnowledgeEntry'
 
@@ -20,6 +25,7 @@ import {
 
 interface KnowledgeEditorProps {
     taskId: string
+    deliverable: string
 }
 
 type EditableField =
@@ -27,7 +33,10 @@ type EditableField =
     | 'examples'
     | 'questions'
 
-function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
+function KnowledgeEditor({
+    taskId,
+    deliverable
+}: KnowledgeEditorProps) {
 
     // Retrieve previously saved notes
 
@@ -169,11 +178,16 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
     }
 
     return (
-        <section className="knowledge-editor">
+        <section
+            id="task-deliverable"
+            className="knowledge-editor"
+        >
+
+            {/* Editor Header */}
 
             <div className="knowledge-editor-header">
 
-                <h3>Personal Study Notes</h3>
+                <h3>Deliverable & Personal Study Notes</h3>
 
                 <span
                     className={`save-status ${error ? 'error' : ''}`}
@@ -192,11 +206,62 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
 
             </div>
 
+            {/* Required Deliverable */}
+
+            <div className="workspace-deliverable">
+
+                <div className="workspace-label">
+                    <Target size={18} />
+                    Required Deliverable
+                </div>
+
+                <Markdown remarkPlugins={[remarkGfm]}>
+                    {deliverable}
+                </Markdown>
+
+            </div>
+
+            {/* My Solution & Results */}
+
+            <div className="editor-field">
+
+                <label htmlFor="examples">
+                    My Solution & Results
+                </label>
+
+                <p className="editor-field-hint">
+                    Κατέγραψε τη δική σου λύση, τους υπολογισμούς,
+                    τον κώδικα ή τα αποτελέσματα των tests.
+                </p>
+
+                <textarea
+                    id="examples"
+                    value={entry.examples}
+                    onChange={event =>
+                        handleChange(
+                            'examples',
+                            event.target.value
+                        )
+                    }
+                    placeholder="Η λύση μου και τα αποτελέσματά μου..."
+                    rows={6}
+                    disabled={loadFailed || publishing}
+                />
+
+            </div>
+
+            {/* My Understanding */}
+
             <div className="editor-field">
 
                 <label htmlFor="understanding">
                     My Understanding
                 </label>
+
+                <p className="editor-field-hint">
+                    Εξήγησε με δικά σου λόγια τι κατάλαβες
+                    και τι δείχνουν τα αποτελέσματά σου.
+                </p>
 
                 <textarea
                     id="understanding"
@@ -214,33 +279,18 @@ function KnowledgeEditor({ taskId }: KnowledgeEditorProps) {
 
             </div>
 
-            <div className="editor-field">
-
-                <label htmlFor="examples">
-                    Examples & Experiments
-                </label>
-
-                <textarea
-                    id="examples"
-                    value={entry.examples}
-                    onChange={event =>
-                        handleChange(
-                            'examples',
-                            event.target.value
-                        )
-                    }
-                    placeholder="Τα δικά μου παραδείγματα..."
-                    rows={6}
-                    disabled={loadFailed || publishing}
-                />
-
-            </div>
+            {/* Open Questions */}
 
             <div className="editor-field">
 
                 <label htmlFor="questions">
                     Open Questions
                 </label>
+
+                <p className="editor-field-hint">
+                    Ποια σημεία χρειάζονται διευκρίνιση
+                    ή περισσότερη εξάσκηση;
+                </p>
 
                 <textarea
                     id="questions"

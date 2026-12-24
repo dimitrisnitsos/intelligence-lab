@@ -1327,3 +1327,328 @@ h1 {
         font-size: 12px;
     }
 }
+
+/* =========================================
+   AI Guru - Deliverable & Study Notes
+========================================= */
+
+.knowledge-editor-header h3 {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.knowledge-editor .workspace-deliverable {
+    margin-top: 16px;
+    margin-bottom: 28px;
+    padding: 18px 20px;
+
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+}
+
+/* Editor Field Instructions */
+
+.editor-field-hint {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.knowledge-editor .editor-field {
+    margin-bottom: 28px;
+}
+
+/* Learning Material - Deliverable Navigation */
+
+.learning-material-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+.learning-material-footer .workspace-button {
+    margin: 0;
+    text-decoration: none;
+}
+
+/* Deliverable Scroll Target */
+
+#task-deliverable {
+    scroll-margin-top: 24px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .knowledge-editor {
+        padding: 16px;
+    }
+
+    .knowledge-editor .workspace-deliverable {
+        padding: 14px;
+    }
+
+    .learning-material-footer .workspace-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* =========================================
+   Task Overview
+========================================= */
+
+.task-overview {
+    margin: 20px 0 24px;
+}
+
+.task-overview h4 {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.task-overview-content {
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.task-overview-content p {
+    margin: 0;
+}
+
+.task-overview-content.is-preview {
+    max-height: 8em;
+    overflow: hidden;
+}
+
+/* Read Full Description Button */
+
+.task-read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 16px;
+    padding: 9px 14px;
+
+    background: var(--accent-bg);
+    color: var(--accent);
+
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.task-read-more:hover {
+    background: var(--accent);
+    color: var(--bg);
+    transform: translateY(-2px);
+}
+
+.task-read-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Task Details Modal
+========================================= */
+
+.task-details-modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 760px;
+    max-height: 85dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--code-bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.task-details-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.task-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 85dvh;
+}
+
+/* Modal Header */
+
+.task-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-modal-heading {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.task-modal-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.task-modal-heading h2 {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.task-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--bg);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.task-modal-close:hover {
+    color: var(--accent);
+    background: var(--accent-bg);
+}
+
+/* Modal Content */
+
+.task-modal-content {
+    flex: 1;
+    min-height: 0;
+
+    padding: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+
+    text-align: left;
+    line-height: 1.8;
+}
+
+.task-modal-content p {
+    margin: 0 0 18px;
+}
+
+.task-modal-content strong {
+    color: var(--accent);
+}
+
+.task-modal-content pre {
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.task-modal-content pre code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+/* Modal Footer */
+
+.task-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.task-modal-close-button {
+    padding: 10px 24px;
+
+    background: var(--accent-bg);
+    color: var(--accent);
+
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.task-modal-close-button:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+body:has(.task-details-modal[open]) {
+    overflow: hidden;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+
+    .task-modal-header,
+    .task-modal-content,
+    .task-modal-footer {
+        padding: 16px;
+    }
+
+    .task-modal-heading h2 {
+        font-size: 18px;
+    }
+
+    .task-overview-content {
+        font-size: 15px;
+    }
+}

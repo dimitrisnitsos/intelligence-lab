@@ -1,11 +1,13 @@
 /**
  * Displays the educational material of a roadmap task.
- * Organizes learning content into interactive tabs.
+ * Organizes learning content into interactive tabs
+ * and connects the study process with the required deliverable.
  *
  * Architectural role: Presentation Layer
  */
 
 import { useState } from 'react'
+import { ArrowDown } from 'lucide-react'
 
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -43,6 +45,8 @@ function LearningMaterialPanel({
     return (
         <section className="learning-material-panel">
 
+            {/* Navigation Tabs */}
+
             <nav
                 className="learning-material-tabs"
                 aria-label="Learning material sections"
@@ -65,6 +69,8 @@ function LearningMaterialPanel({
                 ))}
 
             </nav>
+
+            {/* Educational Content */}
 
             <div className="learning-material-content">
 
@@ -112,6 +118,20 @@ function LearningMaterialPanel({
                     </Markdown>
 
                 )}
+
+                {/* Continue to Deliverable */}
+
+                <div className="learning-material-footer">
+
+                    <a
+                        href="#task-deliverable"
+                        className="workspace-button"
+                    >
+                        Write my deliverable
+                        <ArrowDown size={16} />
+                    </a>
+
+                </div>
 
             </div>
 

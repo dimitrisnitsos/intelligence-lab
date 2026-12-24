@@ -5,7 +5,7 @@
 
 import type { DailyTask } from '../types/DailySchedule'
 
-import { BookOpen, Clock, Target, GitBranch } from 'lucide-react'
+import { BookOpen, Clock, GitBranch } from 'lucide-react'
 
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -86,21 +86,6 @@ function AIGuruPage({ task }: AIGuruPageProps) {
 
                         )}
 
-                        {/* Deliverable */}
-
-                        <div className="workspace-deliverable">
-
-                            <div className="workspace-label">
-                                <Target size={18} />
-                                Deliverable
-                            </div>
-
-                            <Markdown remarkPlugins={[remarkGfm]}>
-                                {task.deliverable}
-                            </Markdown>
-
-                        </div>
-
                         {/* Repository */}
 
                         <div className="workspace-repository">
@@ -130,11 +115,12 @@ function AIGuruPage({ task }: AIGuruPageProps) {
 
                     )}
 
-                    {/* Personal Study Notes */}
+                    {/* Deliverable & Personal Study Notes */}
 
                     <KnowledgeEditor
                         key={task.id}
                         taskId={task.id}
+                        deliverable={task.deliverable}
                     />
 
                 </div>
