@@ -3,17 +3,17 @@
   "tasks": [
     {
       "taskId": "2026-12-24-001",
-      "status": "pending",
-      "knowledgeRef": null
+      "status": "partial",
+      "knowledgeRef": "study-notes/2026-12-24/2026-12-24-001.json"
     },
     {
       "taskId": "2026-12-24-002",
-      "status": "pending",
+      "status": "partial",
       "knowledgeRef": "study-notes/2026-12-24/2026-12-24-002.json"
     },
     {
       "taskId": "2026-12-24-003",
-      "status": "pending",
+      "status": "partial",
       "knowledgeRef": null
     }
   ]
