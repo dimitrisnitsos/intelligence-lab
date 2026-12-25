@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-25",
+  "tasks": [
+    {
+      "taskId": "2026-12-25-001",
+      "studyGuide": {
+        "objective": "Να ελέγχεις αν ο ίδιος πραγματικός βαθμωτός αναπαράγει κάθε συντεταγμένη ενός στόχου.",
+        "references": [
+          {
+            "title": "Linear Algebra Done Right — Sheldon Axler",
+            "section": "Κεφάλαιο 2 · Linear Combinations and Span"
+          }
+        ],
+        "concepts": [
+          "Scalar multiplication",
+          "Span ενός διανύσματος",
+          "Κοινός βαθμωτός"
+        ]
+      },
+      "theory": "Για u = (u₁, u₂), το span{u} αποτελείται από όλα τα (a·u₁, a·u₂), με a πραγματικό. Αν u₁ ≠ 0, η πρώτη συντεταγμένη του στόχου καθορίζει το a. Η δεύτερη συντεταγμένη ελέγχει αν αυτή η επιλογή λειτουργεί. Το μηδενικό διάνυσμα ανήκει στο span με a = 0.",
+      "examples": "**Υποθετικά δεδομένα** `[εμβαδό σε τ.μ., τιμή σε χιλ. €]`. Με διάνυσμα αναφοράς u = (40, 100), το (80, 200) προκύπτει για a = 80/40 = 2, αφού 2·100 = 200. Για θετικό a η αναλογία παραμένει 2.500 €/τ.μ. σε αυτό το μαθηματικό παράδειγμα.",
+      "exercises": "1. Έλεγξε αν τα (60, 150), (60, 165) και (0, 0) ανήκουν στο span{(40, 100)}. Για καθένα γράψε τον βαθμωτό και την τιμή που προβλέπει.\n2. Φτιάξε έναν στόχο με εμβαδό 20 τ.μ. που δεν ανήκει στο ίδιο span και αιτιολόγησε την απόρριψη.\n\n**Υπόδειξη:** Ξεκίνα διαιρώντας το εμβαδό του στόχου με 40. **Κριτήριο:** Αιτιολόγησε και τις τρεις περιπτώσεις χωρίς να κοιτάξεις τη λύση και εξήγησε γιατί ελέγχεις δεύτερη συντεταγμένη.",
+      "solutions": "1. Για (60, 150) έχουμε a = 1,5 και 1,5·100 = 150, άρα ανήκει. Για (60, 165) ο ίδιος a δίνει 150, άρα ο στόχος απορρίπτεται. Για (0, 0) έχουμε a = 0, που δίνει 0 και στη δεύτερη συντεταγμένη.\n2. Ο στόχος (20, 55) απορρίπτεται, αφού a = 0,5 δίνει 50 αντί για 55. Ο a ορίζεται μία φορά για όλο το διάνυσμα.\n\nΑν χρειάστηκες τη λύση, επανάλαβε με (30, 75) και (30, 80): μόνο το πρώτο ανήκει για a = 0,75. Αν πέρασες τον αυτοέλεγχο χωρίς βοήθεια, μπορείς στην επόμενη συνεδρία να εξετάσεις τι αλλάζει όταν επιτρέπονται δύο διανύσματα αναφοράς."
+    },
+    {
+      "taskId": "2026-12-25-002",
+      "studyGuide": {
+        "objective": "Να προβλέπεις και να επαληθεύεις τη συνιστωσική πρόσθεση και την κλιμάκωση του αθροίσματος.",
+        "references": [
+          {
+            "title": "NumPy User Guide",
+            "section": "NumPy quickstart · Basic operations"
+          }
+        ],
+        "concepts": [
+          "NumPy arrays",
+          "Πρόσθεση κατά συντεταγμένη",
+          "Βαθμωτός πολλαπλασιασμός"
+        ]
+      },
+      "theory": "Για x = (x₁, x₂) και y = (y₁, y₂), x + y = (x₁ + y₁, x₂ + y₂). Για a πραγματικό, a(x + y) = (a(x₁ + y₁), a(x₂ + y₂)). Οι αντίστοιχες συντεταγμένες πρέπει να περιγράφουν το ίδιο μέγεθος στις ίδιες μονάδες.",
+      "examples": "Δύο υποθετικές, μη επικαλυπτόμενες ομάδες αγγελιών έχουν `[32, 3]` και `[18, 7]` ως `[προβολές, μηνύματα]`. Το σύνολο είναι `[50, 10]`. Με συντελεστή `2`, η δεύτερη έξοδος είναι `[100, 20]`, μια υποθετική προβολή.",
+      "exercises": "1. Γράψε τη `aggregate_listing_counts(first, second, factor)`. Δέχεται δύο λίστες δύο αριθμών και έναν αριθμό. Επιστρέφει δύο μονοδιάστατα NumPy arrays `(total, scaled)` με το άθροισμα και το κλιμακωμένο άθροισμα.\n2. Πρόβλεψε τις εξόδους των παραδειγμάτων χωρίς κώδικα και μετά τρέξε τα τρία tests κάτω από τη συνάρτησή σου.\n\n```python\nimport numpy as np\n\nnp.testing.assert_allclose(\n    aggregate_listing_counts([32, 3], [18, 7], 2),\n    [[50, 10], [100, 20]],\n)\nnp.testing.assert_allclose(\n    aggregate_listing_counts([12, 4], [8, 2], 0.5),\n    [[20, 6], [10, 3]],\n)\nnp.testing.assert_allclose(\n    aggregate_listing_counts([12, 4], [8, 2], 0),\n    [[20, 6], [0, 0]],\n)\n```\n\n**Υπόδειξη:** Χρησιμοποίησε `np.asarray(..., dtype=float)` πριν από το `+`. **Κριτήριο:** Περνούν και τα τρία tests και μπορείς να εξηγήσεις γιατί η πρώτη έξοδος του τρίτου παραμένει `[20, 6]`.",
+      "solutions": "```python\nimport numpy as np\n\ndef aggregate_listing_counts(first, second, factor):\n    first_counts = np.asarray(first, dtype=float)\n    second_counts = np.asarray(second, dtype=float)\n    total = first_counts + second_counts\n    return total, factor * total\n```\n\nΗ πρόσθεση των arrays γίνεται ανά συντεταγμένη. Ο συντελεστής εφαρμόζεται στη δεύτερη έξοδο, οπότε το 0 μηδενίζει μόνο εκείνη. Αν μπερδεύεσαι, υπολόγισε στο χαρτί τα `[6, 2]`, `[4, 3]` με `0,5` και σύγκρινε με `[10, 5]`, `[5, 2.5]`. Μετά από επιτυχή αυτοέλεγχο, δοκίμασε διαφορετικό συντελεστή για κάθε διάνυσμα."
+    },
+    {
+      "taskId": "2026-12-25-003",
+      "studyGuide": {
+        "objective": "Να ελέγχεις κοινή ημερομηνία και αντιστοίχιση ένα προς ένα των task IDs πριν από τη χρήση των δεδομένων.",
+        "references": [
+          {
+            "title": "Intelligence Lab · DailySchedule.ts και LearningMaterial.ts",
+            "section": "DailySchedule.tasks[].id και DailyLearningMaterial.tasks[].taskId"
+          },
+          {
+            "title": "Python Documentation · Built-in Types",
+            "section": "Set Types — set, frozenset"
+          }
+        ],
+        "concepts": [
+          "Αντιστοίχιση task IDs",
+          "Έλεγχος διπλοτύπων",
+          "Ανεξαρτησία από τη σειρά"
+        ]
+      },
+      "theory": "Αφού ελεγχθούν οι τύποι των πεδίων, ο validator συσχέτισης παίρνει δύο ήδη δομημένα dictionaries. Η αντιστοίχιση ένα προς ένα απαιτεί κοινή ημερομηνία, ισότητα συνόλων IDs και απουσία διπλοτύπων σε κάθε λίστα. Το set αγνοεί τη σειρά και αφαιρεί διπλότυπα, γι’ αυτό χρειάζεται και σύγκριση μηκών.",
+      "examples": "Σε υποθετικό schedule τα IDs είναι `[A, B]`. Υλικό με `[B, A]` ταιριάζει εφόσον η ημερομηνία είναι ίδια. Το `[A, B, B]` έχει ίδιο σύνολο IDs, αλλά απορρίπτεται λόγω διπλής εγγραφής.",
+      "exercises": "1. Υλοποίησε τη `validate_daily_pair(schedule, material) -> bool` με τους τρεις κανόνες της θεωρίας. Θεώρησε ότι τα δύο dictionaries έχουν ήδη ελεγχθεί ως προς τους τύπους και τα απαιτούμενα πεδία.\n2. Τρέξε τους τρεις ελέγχους και πρόσθεσε δικό σου έλεγχο με σωστή ημερομηνία αλλά ένα υλικό που λείπει.\n\n```python\nday = \"2026-01-15\"\nfirst, second = f\"{day}-001\", f\"{day}-002\"\nschedule = {\"date\": day, \"tasks\": [{\"id\": first}, {\"id\": second}]}\n\nassert validate_daily_pair(schedule, {\n    \"date\": day, \"tasks\": [{\"taskId\": second}, {\"taskId\": first}],\n})\nassert not validate_daily_pair(schedule, {\n    \"date\": \"2026-01-16\", \"tasks\": [{\"taskId\": first}, {\"taskId\": second}],\n})\nassert not validate_daily_pair(schedule, {\n    \"date\": day, \"tasks\": [\n        {\"taskId\": first}, {\"taskId\": second}, {\"taskId\": second},\n    ],\n})\n```\n\n**Υπόδειξη:** Κράτησε τις αρχικές λίστες, ακόμη κι αν φτιάξεις sets. **Κριτήριο:** Περνούν οι τέσσερις έλεγχοι και εξηγείς γιατί δύο ίσα sets δεν αρκούν.",
+      "solutions": "```python\ndef validate_daily_pair(schedule, material):\n    if schedule[\"date\"] != material[\"date\"]:\n        return False\n\n    schedule_ids = [task[\"id\"] for task in schedule[\"tasks\"]]\n    material_ids = [task[\"taskId\"] for task in material[\"tasks\"]]\n    schedule_set = set(schedule_ids)\n    material_set = set(material_ids)\n\n    return (\n        len(schedule_ids) == len(schedule_set)\n        and len(material_ids) == len(material_set)\n        and schedule_set == material_set\n    )\n```\n\nΟι τρεις δοσμένες περιπτώσεις επιστρέφουν `True`, `False`, `False`. Για τον τέταρτο έλεγχο χρησιμοποίησε `assert not validate_daily_pair(schedule, {\"date\": day, \"tasks\": [{\"taskId\": first}]})`. Λείπει το δεύτερο ID, άρα τα σύνολα διαφέρουν. Αν πέρασε η περίπτωση με διπλότυπο, έλεγξε ότι συγκρίνεις το μήκος κάθε λίστας με το μήκος του δικού της set."
+    }
+  ]
+}
