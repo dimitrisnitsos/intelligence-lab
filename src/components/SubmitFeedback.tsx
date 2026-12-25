@@ -9,6 +9,7 @@ import { Send } from 'lucide-react'
 import {
     publishProgress,
     publishStudyNotes,
+    getPublishedStudyNotesRef,
     canPublishProgress
 } from '../services/githubService'
 
@@ -33,10 +34,13 @@ function SubmitFeedback({
     const [sending, setSending] = useState(false)
     const [message, setMessage] = useState('')
     const [success, setSuccess] = useState(false)
-
     async function handleSubmit() {
 
-        if (!token.trim() || sending) return
+        if (
+            !canPublishProgress() ||
+            !token.trim() ||
+            sending
+        ) return
 
         setSending(true)
         setMessage('')
@@ -44,7 +48,7 @@ function SubmitFeedback({
 
         try {
 
-            // Retrieve current study notes
+            // Retrieve current local study notes
 
             const feedback = tasks.map(task => ({
                 taskId: task.taskId,
@@ -52,36 +56,76 @@ function SubmitFeedback({
                 studyNotes: getKnowledgeEntry(task.taskId)
             }))
 
+            // Request confirmation before publication
+
+            const confirmed = window.confirm(
+                'Publish daily feedback for ' + date +
+                '?\n\n' +
+                feedback.map(
+                    task => `${task.taskId}: ${task.status}`
+                ).join('\n') +
+                '\n\nExisting daily progress may be updated. ' +
+                'Newer remote study notes will not be overwritten.'
+            )
+
+            if (!confirmed) return
+
             const publishedTasks: {
                 taskId: string
                 status: TaskStatus
                 knowledgeRef: string | null
             }[] = []
 
-            // Publish personal study notes to AI Guru
+            // Process each task independently
 
             for (const task of feedback) {
 
                 let knowledgeRef: string | null = null
 
-                if (
-                    task.studyNotes &&
+                const notes = task.studyNotes
+
+                const hasNotes = Boolean(
+                    notes &&
                     (
-                        task.studyNotes.understanding.trim() ||
-                        task.studyNotes.examples.trim() ||
-                        task.studyNotes.questions.trim()
+                        notes.understanding.trim() ||
+                        notes.examples.trim() ||
+                        notes.questions.trim()
                     )
-                ) {
+                )
+
+                if (notes && hasNotes) {
+
+                    if (notes.taskId !== task.taskId) {
+                        throw new Error('Study notes task mismatch.')
+                    }
 
                     setMessage(
-                        `Publishing study notes: ${task.taskId}`
+                        `Synchronizing study notes: ${task.taskId}`
                     )
+
+                    // Create or safely update notes
 
                     knowledgeRef = await publishStudyNotes(
                         date,
-                        task.studyNotes,
-                        token.trim()
+                        notes,
+                        token.trim(),
+                        true
                     )
+
+                } else {
+
+                    // Preserve previously published notes
+
+                    setMessage(
+                        `Checking published notes: ${task.taskId}`
+                    )
+
+                    knowledgeRef =
+                        await getPublishedStudyNotesRef(
+                            date,
+                            task.taskId,
+                            token.trim()
+                        )
                 }
 
                 publishedTasks.push({
@@ -91,7 +135,7 @@ function SubmitFeedback({
                 })
             }
 
-            // Publish daily progress to Intelligence Lab
+            // Publish daily progress
 
             setMessage('Publishing daily progress...')
 
@@ -107,10 +151,15 @@ function SubmitFeedback({
 
         } catch (error) {
 
+            setSuccess(false)
+
+            const details = error instanceof Error
+                ? error.message
+                : 'Failed to publish feedback.'
+
             setMessage(
-                error instanceof Error
-                    ? error.message
-                    : 'Failed to publish feedback.'
+                `${details} Some study notes may already ` +
+                'have been published. Check and retry.'
             )
 
         } finally {
@@ -119,6 +168,9 @@ function SubmitFeedback({
             setToken('')
         }
     }
+
+
+
 
     // Temporary feature available  on localhost and vercel deployment
 
