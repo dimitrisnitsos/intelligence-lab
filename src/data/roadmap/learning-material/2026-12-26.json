@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "tasks": [
+    {
+      "taskId": "2026-12-26-001",
+      "studyGuide": {
+        "objective": "Να αποφασίζεις αν ένα διάνυσμα ανήκει στο span ενός διανύσματος αναφοράς, ακόμη και όταν η πρώτη συντεταγμένη του δεύτερου είναι μηδέν.",
+        "references": [
+          {
+            "title": "Linear Algebra Done Right — Sheldon Axler",
+            "section": "Κεφάλαιο 2, ενότητα για γραμμικούς συνδυασμούς και span"
+          }
+        ],
+        "concepts": [
+          "Span ενός διανύσματος",
+          "Πολλαπλασιασμός με βαθμωτό",
+          "Έλεγχος κατά συντεταγμένη"
+        ]
+      },
+      "theory": "Ο βαθμωτός είναι εδώ ένας πραγματικός αριθμός. Το span του u είναι το σύνολο όλων των διανυσμάτων της μορφής a·u, όπου a είναι πραγματικός αριθμός. Για να δεις αν το v ανήκει στο span του u, πρώτα βρες υποψήφιο a από μια μη μηδενική συντεταγμένη του u. Έπειτα έλεγξε αν το a·u δίνει ολόκληρο το v. Αν το u είναι το μηδενικό διάνυσμα, το span του περιέχει μόνο το μηδενικό διάνυσμα.",
+      "examples": "Σε υποθετικά δεδομένα ακινήτων, κάθε διάνυσμα έχει τη μορφή (μεταβολή εμβαδού σε τ.μ., μεταβολή τιμής σε χιλιάδες ευρώ). Με u = (0, 8) και v = (0, 20), η δεύτερη συντεταγμένη δίνει a = 20/8 = 2,5. Η πρώτη παραμένει μηδέν, οπότε 2,5·u = v. Το παράδειγμα δείχνει μια σχέση μεταξύ διανυσμάτων χαρακτηριστικών.",
+      "exercises": "1. Δίνεται u = (0, 12) με τις μονάδες του παραδείγματος. Έλεγξε αν τα v₁ = (0, −18), v₂ = (3, 24) και v₃ = (0, 0) ανήκουν στο span του u. Για κάθε στόχο δώσε έναν συντελεστή ή εξήγησε γιατί δεν υπάρχει.\n2. Φτιάξε έναν στόχο με δεύτερη συντεταγμένη −6 που δεν ανήκει στο span του u. Αιτιολόγησε την απόφασή σου.\n\n**Υπόδειξη** — Ξεκίνα από τη δεύτερη συντεταγμένη. **Αυτοέλεγχος** — Δώσε και τις τρεις αποφάσεις χωρίς τη λύση και εξήγησε τι συμβαίνει στην πρώτη συντεταγμένη για κάθε a.",
+      "solutions": "1. Για το v₁, ο αριθμός −18/12 = −1,5 δίνει (0, −18), άρα το v₁ ανήκει στο span. Για το v₂, ο αριθμός 24/12 = 2 δίνει (0, 24). Κάθε πολλαπλάσιο του u έχει πρώτη συντεταγμένη μηδέν, οπότε το v₂ δεν ανήκει. Για το v₃, ο αριθμός a = 0 δίνει (0, 0).\n2. Ένας τέτοιος στόχος είναι το (1, −6). Για a = −6/12 = −0,5 παίρνεις (0, −6), άρα το (1, −6) δεν ανήκει.\n\nΑν χρειάστηκες βοήθεια, επανάλαβε με u = (0, 5) και στόχους (0, 10), (2, 10). Μόνο ο πρώτος ανήκει. Αν τεκμηρίωσες όλες τις απαντήσεις χωρίς βοήθεια, δοκίμασε στη συνέχεια ένα u με δύο μη μηδενικές συντεταγμένες."
+    },
+    {
+      "taskId": "2026-12-26-002",
+      "studyGuide": {
+        "objective": "Να υπολογίζεις με NumPy το άθροισμα δύο διανυσμάτων και το γινόμενο του αθροίσματος με έναν πραγματικό αριθμό.",
+        "references": [
+          {
+            "title": "NumPy User Guide",
+            "section": "NumPy quickstart, Basic operations"
+          }
+        ],
+        "concepts": [
+          "NumPy arrays",
+          "Πρόσθεση κατά συντεταγμένη",
+          "Πολλαπλασιασμός με βαθμωτό"
+        ]
+      },
+      "theory": "Το άθροισμα x + y προκύπτει προσθέτοντας τις αντίστοιχες συντεταγμένες. Στο a·(x + y), πολλαπλασιάζεις κάθε συντεταγμένη του αθροίσματος με τον ίδιο αριθμό a. Χρησιμοποίησε ίδια σειρά χαρακτηριστικών και ίδιες μονάδες στα δύο διανύσματα.",
+      "examples": "Σε δύο υποθετικές ομάδες αγγελιών, οι μεταβολές σε [προβολές, μηνύματα] είναι [12, −3] και [−4, 5]. Μαζί δίνουν [8, 2]. Αν υπολογίσεις το μισό αυτής της συνολικής μεταβολής, παίρνεις [4, 1].",
+      "exercises": "1. Υλοποίησε τη `summarize_listing_changes(first, second, factor)`. Οι πρώτες δύο είσοδοι είναι λίστες δύο αριθμών και η τρίτη ένας πραγματικός αριθμός. Επίστρεψε δύο μονοδιάστατα NumPy arrays `(total, scaled)`, πρώτα το άθροισμα και μετά το γινόμενό του με τον συντελεστή.\n2. Υπολόγισε στο χαρτί τα αναμενόμενα αποτελέσματα για τις τρεις περιπτώσεις και εκτέλεσε τους παρακάτω ελέγχους κάτω από τη συνάρτησή σου.\n\n```python\nimport numpy as np\n\ntest_cases = [\n    ([12, -3], [-4, 5], 0.5, [8, 2], [4, 1]),\n    ([2, -1], [1, -3], 2, [3, -4], [6, -8]),\n    ([12, -3], [-4, 5], 0, [8, 2], [0, 0]),\n]\n\nfor first, second, factor, expected_total, expected_scaled in test_cases:\n    total, scaled = summarize_listing_changes(first, second, factor)\n    assert isinstance(total, np.ndarray) and total.shape == (2,)\n    assert isinstance(scaled, np.ndarray) and scaled.shape == (2,)\n    np.testing.assert_allclose(total, expected_total)\n    np.testing.assert_allclose(scaled, expected_scaled)\n```\n\n**Υπόδειξη** — Μετέτρεψε τις δύο λίστες με `np.asarray(..., dtype=float)` πριν χρησιμοποιήσεις το `+`. **Αυτοέλεγχος** — Περνούν και οι τρεις περιπτώσεις και εξηγείς γιατί στο τρίτο test αλλάζει μόνο η δεύτερη έξοδος.",
+      "solutions": "```python\nimport numpy as np\n\ndef summarize_listing_changes(first, second, factor):\n    first_changes = np.asarray(first, dtype=float)\n    second_changes = np.asarray(second, dtype=float)\n    total = first_changes + second_changes\n    return total, factor * total\n```\n\nΗ συνάρτηση υπολογίζει πρώτα το άθροισμα. Με συντελεστή 0, το άθροισμα [8, 2] παραμένει η πρώτη έξοδος και ο πολλαπλασιασμός δίνει [0, 0] στη δεύτερη. Αν χρειάστηκες βοήθεια, δοκίμασε [2, −1] και [−3, 5] με συντελεστή 0,5. Θα πάρεις [−1, 4] και `[-0.5, 2]`."
+    },
+    {
+      "taskId": "2026-12-26-003",
+      "studyGuide": {
+        "objective": "Να ελέγχεις αν οι εργασίες και το εκπαιδευτικό υλικό έχουν κοινή ημερομηνία και αντιστοιχούν ένα προς ένα.",
+        "references": [
+          {
+            "title": "Intelligence Lab · DailySchedule.ts και LearningMaterial.ts",
+            "section": "Ημερομηνία και πεδία id και taskId"
+          },
+          {
+            "title": "Python Documentation · Built-in Types",
+            "section": "Set Types — set, frozenset"
+          }
+        ],
+        "concepts": [
+          "Έλεγχος αντιστοίχισης",
+          "Διπλότυπα IDs",
+          "Σύνολα στην Python"
+        ]
+      },
+      "theory": "Ένας validator είναι μια συνάρτηση που ελέγχει αν ισχύουν συγκεκριμένοι κανόνες για τα δεδομένα. Εδώ απαιτούνται ίδια ημερομηνία, μοναδικά IDs σε κάθε λίστα και ακριβώς τα ίδια IDs στις δύο λίστες. Τα σύνολα της Python επιτρέπουν σύγκριση χωρίς να μετρά η σειρά. Επειδή ένα σύνολο κρατά κάθε ID μόνο μία φορά, σύγκρινε επιπλέον το μήκος κάθε λίστας με το μέγεθος του αντίστοιχου συνόλου.",
+      "examples": "Αν το πρόγραμμα έχει IDs [A, B] και το εκπαιδευτικό υλικό έχει [B, A] την ίδια ημέρα, το ζεύγος περνά τον έλεγχο. Αν το πρόγραμμα έχει [A, A, B], τα σύνολα εξακολουθούν να είναι ίσα. Η σύγκριση μηκών αποκαλύπτει τη διπλή εργασία.",
+      "exercises": "1. Υλοποίησε τη `check_task_alignment(schedule, material) -> bool`. Κάθε είσοδος είναι dictionary με `date` και `tasks`. Τα IDs βρίσκονται στα πεδία `id` του schedule και `taskId` του material. Θεώρησε ότι οι τύποι και τα απαιτούμενα πεδία έχουν ήδη ελεγχθεί.\n2. Εκτέλεσε τους πέντε ελέγχους. Εξήγησε γιατί περνάει ο πρώτος και τι εντοπίζει καθένας από τους τέσσερις επόμενους.\n\n```python\nday = \"2026-02-10\"\nfirst_id, second_id = f\"{day}-001\", f\"{day}-002\"\n\ndef schedule_for(ids):\n    return {\"date\": day, \"tasks\": [{\"id\": task_id} for task_id in ids]}\n\ndef material_for(date, ids):\n    return {\"date\": date, \"tasks\": [{\"taskId\": task_id} for task_id in ids]}\n\nschedule = schedule_for([first_id, second_id])\nvalid_material = material_for(day, [second_id, first_id])\n\nassert check_task_alignment(schedule, valid_material) is True\nassert check_task_alignment(schedule, material_for(\"2026-02-11\", [first_id, second_id])) is False\nassert check_task_alignment(schedule, material_for(day, [first_id, second_id, second_id])) is False\nassert check_task_alignment(schedule_for([first_id, first_id, second_id]), valid_material) is False\nassert check_task_alignment(schedule, material_for(day, [first_id])) is False\n```\n\n**Υπόδειξη** — Μην πετάξεις τις αρχικές λίστες όταν φτιάξεις τα σύνολα. **Αυτοέλεγχος** — Περνούν και οι πέντε έλεγχοι και μπορείς να δείξεις μια περίπτωση στην οποία η ισότητα των συνόλων κρύβει διπλότυπο.",
+      "solutions": "```python\ndef check_task_alignment(schedule, material):\n    if schedule[\"date\"] != material[\"date\"]:\n        return False\n\n    schedule_ids = [task[\"id\"] for task in schedule[\"tasks\"]]\n    material_ids = [task[\"taskId\"] for task in material[\"tasks\"]]\n    unique_schedule_ids = set(schedule_ids)\n    unique_material_ids = set(material_ids)\n\n    return (\n        len(schedule_ids) == len(unique_schedule_ids)\n        and len(material_ids) == len(unique_material_ids)\n        and unique_schedule_ids == unique_material_ids\n    )\n```\n\nΗ αναδιάταξη περνά, γιατί οι δύο λίστες έχουν τα ίδια μοναδικά IDs την ίδια ημέρα. Ο δεύτερος έλεγχος απορρίπτει τη διαφορετική ημερομηνία. Ο τρίτος και ο τέταρτος εντοπίζουν διπλότυπα στη λίστα του υλικού και του προγράμματος αντίστοιχα. Στον πέμπτο λείπει το δεύτερο ID από το υλικό. Αν χρειάστηκες τη λύση, γράψε στο χαρτί τις λίστες [A, B, B] και [A, B] και υπολόγισε τα μήκη πριν και μετά τη μετατροπή τους σε σύνολα."
+    }
+  ]
+}
